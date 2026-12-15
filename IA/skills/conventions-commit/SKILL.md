@@ -11,14 +11,18 @@ Basée sur [Conventional Commits](https://www.conventionalcommits.org/fr/).
 
 ```
 <type>(<portée>): <description>
-```
 
-Le message tient sur **une seule ligne** : pas de corps ni de pied.
+<corps facultatif>
+```
 
 - **type** : obligatoire, voir la liste ci-dessous.
 - **portée** : facultative, c'est la partie du projet touchée (`front`, `back`, `style`, `test`, `ia`…).
 - **description** : obligatoire, en français, à l'impératif présent, sans majuscule au début ni point final,
   72 caractères maximum.
+- **corps** : facultatif, séparé de la première ligne par une ligne vide. Une **courte liste à puces**
+  (5 puces maximum) qui dit ce que fait le commit, fichier par fichier ou sujet par sujet.
+  Lignes de 72 caractères maximum. Rester bref : le détail va dans la pull request.
+- **pied** : aucun.
 
 ## Types autorisés
 
@@ -47,6 +51,15 @@ test(back): ajoute les tests unitaires du service de génération
 ```
 ```
 docs(ia): ajoute la convention de commit
+```
+
+Avec un corps :
+```
+docs(ia): ajoute le schéma de la base et les droits par rôle
+
+- schéma : tables users, classes, sessions, attendances et qr_codes
+- droits-par-role : ce que peuvent faire admin, teacher et student
+- index : ajout des deux nouveaux fichiers
 ```
 
 ## Règles

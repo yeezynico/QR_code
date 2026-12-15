@@ -20,6 +20,8 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 |-----------------------------------------------|--------------------------------------------------|
 | Une page, un composant, l'interface           | [front/conventions.md](front/conventions.md)     |
 | Une API, une route, la base de données        | [back/conventions.md](back/conventions.md)       |
+| Les tables, les champs, les liens entre données | [back/SQL/schema-base-de-donnees.md](back/SQL/schema-base-de-donnees.md) |
+| Ce que chaque rôle (admin, teacher, student) a le droit de faire | [back/droits-par-role.md](back/droits-par-role.md) |
 | Les couleurs, typos, le CSS, le responsive    | [style/charte.md](style/charte.md)               |
 | **Écrire un test unitaire**                   | [skills/tests-unitaires/SKILL.md](skills/tests-unitaires/SKILL.md), puis [test/tests-unitaires.md](test/tests-unitaires.md) |
 | **Règles obligatoires (à lire en premier)**   | [rules/regles-generales.md](rules/regles-generales.md) |
