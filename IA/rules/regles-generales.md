@@ -35,3 +35,8 @@ Ces règles s'appliquent à toute IA qui travaille sur le projet. Elles passent 
 - Les deux autorisations sont **séparées** : un accord pour commiter ne vaut pas accord pour pousser.
 - Une autorisation ne vaut que pour **ce** commit ou **ce** push, pas pour les suivants.
 - Sans réponse claire (« oui », « vas-y »…), ne rien faire.
+
+## 5. Vérifier les droits par rôle
+
+- Toute route du back doit vérifier le rôle de l'utilisateur selon [../back/droits-par-role.md](../back/droits-par-role.md).
+- Un droit marqué « à décider » dans ce fichier ne doit pas être implémenté : demander à l'utilisateur.

@@ -1,0 +1,141 @@
+# Schéma de la base de données
+
+> Modèle de données de l'application d'émargement.
+> Les explications sont en français, **tous les noms (tables, champs, valeurs) sont en anglais**.
+
+## Vocabulaire
+
+| Mot | Sens dans le projet |
+|-----|---------------------|
+| **Classe** (`classes`) | Un **groupe d'élèves**, comme « la classe de M. Martin » à l'école primaire. **Ce n'est pas une salle.** |
+| **Session** (`sessions`) | Un cours donné à une date précise, de `start_at` à `end_at`. |
+| **Émargement** (`attendances`) | La signature de présence d'un étudiant pour une session. |
+
+Les salles ne sont pas gérées par l'application.
+
+## Règles métier
+
+- Trois rôles : `admin`, `teacher` (intervenant), `student`.
+- Un **étudiant** appartient à **une seule classe**.
+- Un **intervenant** donne plusieurs cours, toujours à **une seule classe**.
+- Un étudiant ne peut signer **qu'une seule fois** par session.
+- Le mot de passe n'est **jamais** stocké en clair : uniquement son hash.
+
+## Diagramme
+
+```mermaid
+erDiagram
+    classes ||--o{ users : "regroupe"
+    classes ||--o{ sessions : "suit"
+    users ||--o{ sessions : "donne (teacher)"
+    sessions ||--o{ attendances : "contient"
+    users ||--o{ attendances : "signe (student)"
+    sessions ||--o{ qr_codes : "affiche"
+
+    users {
+        integer id PK
+        text last_name
+        text first_name
+        text email UK
+        text password_hash
+        text role "admin | teacher | student"
+        integer class_id FK "vide pour admin"
+    }
+    classes {
+        integer id PK
+        text name
+    }
+    sessions {
+        integer id PK
+        text subject
+        integer teacher_id FK
+        integer class_id FK
+        datetime start_at
+        datetime end_at
+    }
+    attendances {
+        integer id PK
+        integer session_id FK
+        integer student_id FK
+        text status "present | absent | late"
+        datetime signed_at
+        text signature "à définir"
+    }
+    qr_codes {
+        integer session_id FK
+        text token
+        datetime expires_at
+    }
+```
+
+## Tables
+
+### `users` : admin, intervenants et étudiants
+
+| Champ | Type | Exemple | Remarque |
+|-------|------|---------|----------|
+| id | integer | 12 | clé primaire |
+| last_name | text | Dupont | |
+| first_name | text | Léa | |
+| email | text | lea.dupont@mail.fr | unique |
+| password_hash | text | `$2b$10$...` | jamais le mot de passe en clair |
+| role | `admin` / `teacher` / `student` | student | |
+| class_id | integer → `classes.id` | 3 | vide pour un admin |
+
+### `classes` : groupes d'élèves
+
+| Champ | Type | Exemple | Remarque |
+|-------|------|---------|----------|
+| id | integer | 3 | clé primaire |
+| name | text | B3 Dev | |
+
+### `sessions` : un cours à une date précise
+
+| Champ | Type | Exemple | Remarque |
+|-------|------|---------|----------|
+| id | integer | 45 | clé primaire |
+| subject | text | React | |
+| teacher_id | integer → `users.id` | M. Martin | utilisateur de rôle `teacher` |
+| class_id | integer → `classes.id` | B3 Dev | garde l'historique juste si un intervenant change de classe |
+| start_at | datetime | 2026-12-16 09:00 | |
+| end_at | datetime | 2026-12-16 12:00 | |
+
+### `attendances` : la feuille d'émargement
+
+| Champ | Type | Exemple | Remarque |
+|-------|------|---------|----------|
+| id | integer | 900 | clé primaire |
+| session_id | integer → `sessions.id` | 45 | |
+| student_id | integer → `users.id` | 12 | utilisateur de rôle `student` |
+| status | `present` / `absent` / `late` | present | |
+| signed_at | datetime | 2026-12-16 09:04 | |
+| signature | à définir | | voir « Questions ouvertes » |
+
+Contrainte : `(session_id, student_id)` **unique**, pour qu'un étudiant ne puisse pas signer deux fois.
+
+### `qr_codes` : codes affichés pendant une session
+
+| Champ | Type | Remarque |
+|-------|------|----------|
+| session_id | integer → `sessions.id` | |
+| token | text | valeur aléatoire contenue dans le QR code |
+| expires_at | datetime | date d'expiration du code |
+
+Cette table n'est utile que si le QR code change régulièrement (voir « Questions ouvertes »).
+
+## Qui fait quoi
+
+Résumé ci-dessous. Le détail complet des droits (autorisé, interdit, à décider) est dans
+[../droits-par-role.md](../droits-par-role.md).
+
+| Rôle | Actions |
+|------|---------|
+| **admin** | CRUD des utilisateurs et des classes, consultation de toutes les présences |
+| **teacher** | Création de ses sessions, affichage du QR code, suivi des présences |
+| **student** | Scan du QR code, signature, consultation de son historique |
+
+## Questions ouvertes
+
+- [ ] Choix de la base de données (PostgreSQL, MySQL…)
+- [ ] Le QR code change-t-il toutes les X secondes ? Si non, la table `qr_codes` peut être remplacée par un champ `token` dans `sessions`.
+- [ ] La signature : tracée au doigt (image à stocker) ou simple bouton « Je suis présent » ?
