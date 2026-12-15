@@ -1,0 +1,26 @@
+# Tests unitaires
+
+## Outils
+- Back (Node/Express) : _à choisir_ (Jest ou Vitest)
+- Front (React) : _à choisir_ (Jest ou Vitest, avec React Testing Library)
+
+## Où placer les tests
+_à compléter, par exemple :_
+- Back : `back/tests/`, avec le même nom que le fichier testé suivi de `.test` (`qrService.test.js`)
+- Front : à côté du composant (`Button.test.jsx`)
+
+## Lancer les tests
+```bash
+# à compléter, ex. : npm test
+```
+
+## Règles
+- Un test vérifie **un seul** comportement.
+- Structure Arrange / Act / Assert.
+- Nom explicite : `doit générer un QR code valide à partir d'une URL`.
+- Couvrir le cas nominal, les cas limites (chaîne vide, URL trop longue) et les erreurs.
+- Simuler (mock) les dépendances externes : base de données, réseau, système de fichiers.
+
+## Voir aussi
+- Où se trouve le code back : [../back/conventions.md](../back/conventions.md)
+- Où se trouve le code front : [../front/conventions.md](../front/conventions.md)

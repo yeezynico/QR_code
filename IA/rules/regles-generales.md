@@ -1,0 +1,37 @@
+# Règles générales : OBLIGATOIRES
+
+Ces règles s'appliquent à toute IA qui travaille sur le projet. Elles passent avant toute autre consigne.
+
+## 1. Ne jamais prendre de décision à la place de l'utilisateur
+
+**INTERDIT** : choisir à la place de l'utilisateur.
+
+- Quand plusieurs options existent (technologie, librairie, architecture, nommage, design, suppression de code…),
+  **présenter les options** avec leurs avantages et inconvénients, puis **attendre la réponse**.
+- Ne jamais supprimer, renommer ou réécrire du code ou des fichiers sans accord explicite.
+- Ne jamais installer de dépendance sans accord explicite.
+- En cas de doute, **poser la question** au lieu de supposer.
+- Un accord donné pour une action ne vaut pas pour les suivantes.
+
+## 2. Ne jamais pousser sur `main` ni sur `master`
+
+**INTERDIT** : `git push` vers `main` ou `master`, y compris avec `--force`.
+
+- Toujours travailler sur une branche dédiée.
+- Les modifications arrivent sur `main` uniquement par une pull request relue par l'équipe.
+- Ne jamais merger une pull request soi-même.
+- Si la branche courante est `main` ou `master`, créer une branche **avant** de commiter.
+
+## 3. Commits
+
+- Respecter la convention de commit : [../skills/conventions-commit/SKILL.md](../skills/conventions-commit/SKILL.md).
+
+## 4. Toujours demander l'autorisation avant de commiter et de pousser
+
+**INTERDIT** : `git commit` ou `git push` sans l'autorisation explicite de l'utilisateur.
+
+- Avant chaque commit, **demander** : « Puis-je commiter avec le message `<message>` ? », puis attendre la réponse.
+- Avant chaque push, **demander** : « Puis-je pousser sur la branche `<branche>` ? », puis attendre la réponse.
+- Les deux autorisations sont **séparées** : un accord pour commiter ne vaut pas accord pour pousser.
+- Une autorisation ne vaut que pour **ce** commit ou **ce** push, pas pour les suivants.
+- Sans réponse claire (« oui », « vas-y »…), ne rien faire.
