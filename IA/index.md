@@ -30,6 +30,7 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 | **Écrire un test unitaire**                   | [skills/tests-unitaires/SKILL.md](skills/tests-unitaires/SKILL.md), puis [test/tests-unitaires.md](test/tests-unitaires.md) |
 | **Règles obligatoires (à lire en premier)**   | [rules/regles-generales.md](rules/regles-generales.md) |
 | **Règles obligatoires du back**               | [rules/regles-back.md](rules/regles-back.md)     |
+| **Règles obligatoires des tests**             | [rules/regles-tests.md](rules/regles-tests.md)   |
 | Écrire un message de commit                   | [skills/conventions-commit/SKILL.md](skills/conventions-commit/SKILL.md) |
 | Ouvrir une pull request                       | [skills/pull-request/SKILL.md](skills/pull-request/SKILL.md) |
 | Savoir où ranger un nouveau fichier dans `IA/` | [organisation.md](organisation.md) |
@@ -50,7 +51,7 @@ IA/
 │   └── SQL/        base de données
 ├── style/          charte graphique et CSS
 ├── test/           stratégie et règles de tests
-├── rules/          règles obligatoires (générales, back)
+├── rules/          règles obligatoires (générales, back, tests)
 ├── skills/         procédures réutilisables
 └── agents/         agents spécialisés
 ```
