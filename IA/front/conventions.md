@@ -18,5 +18,6 @@ front/
 - _à compléter_
 
 ## Voir aussi
+- Règles front-end : [regles.md](regles.md)
 - Style : [../style/charte.md](../style/charte.md)
 - Tests front : [../test/tests-unitaires.md](../test/tests-unitaires.md)

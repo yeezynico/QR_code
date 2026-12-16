@@ -19,6 +19,7 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 | Si la tâche concerne…                         | Lire                                             |
 |-----------------------------------------------|--------------------------------------------------|
 | Une page, un composant, l'interface           | [front/conventions.md](front/conventions.md)     |
+| Les règles fonctionnelles et d'organisation du front | [front/regles.md](front/regles.md) |
 | Une API, une route, la base de données        | [back/conventions.md](back/conventions.md)       |
 | Les tables, les champs, les liens entre données | [back/SQL/schema-base-de-donnees.md](back/SQL/schema-base-de-donnees.md) |
 | Ce que chaque rôle (admin, teacher, student) a le droit de faire | [back/droits-par-role.md](back/droits-par-role.md) |
