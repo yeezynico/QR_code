@@ -15,7 +15,7 @@ En plus, les dossiers **par domaine** contiennent les connaissances du projet :
 | Dossier  | Contenu                                                |
 |----------|--------------------------------------------------------|
 | `front/` | Conventions React, arborescence du front               |
-| `back/`  | Conventions Node/Express, arborescence du back ; `SQL/` pour la base de données |
+| `back/`  | Index du back, API, conventions Node/Express, droits par rôle, Docker ; `SQL/` pour la base de données |
 | `style/` | Charte graphique et CSS                                |
 | `test/`  | Outils et conventions de tests                         |
 
