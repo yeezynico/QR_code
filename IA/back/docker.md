@@ -15,23 +15,35 @@ Docker permet de lancer l'application **de la même façon sur toutes les machin
 
 ## Où il sera
 
-Le fichier `docker-compose.yml` sera à la **racine du projet** :
+Le fichier `docker-compose.yml` sera à la **racine du projet**, et chaque partie aura son `Dockerfile` :
 
 ```
 QR_code/
 ├── docker-compose.yml   lance les conteneurs du projet
-├── IA/                  documentation
-└── …                    code du front et du back
+├── .env                 variables d'environnement en local (jamais commité)
+├── .env.example         modèle du .env, sans vraies valeurs (commité)
+├── client/
+│   └── Dockerfile       conteneur du front React
+├── server/
+│   └── Dockerfile       conteneur du back Node.js + Express
+└── IA/                  documentation
 ```
+
+En local, la base de données est un **PostgreSQL dans Docker** : même moteur que Supabase,
+ce qui permet de passer en ligne plus tard en changeant seulement le `.env` (voir [../hebergement.md](../hebergement.md)).
 
 ## Ce qu'il lancera
 
-_à décider_ :
+Une seule commande, `docker compose up`, lance **tout le projet** :
 
-- [ ] Quels conteneurs : le back seul, le back et la base de données, ou aussi le front ?
-- [ ] Où mettre le ou les `Dockerfile` (un par application : back, front) ?
-- [ ] Quelle base de données (voir les questions ouvertes de [SQL/schema-base-de-donnees.md](SQL/schema-base-de-donnees.md)) ?
-- [ ] Où ranger les variables d'environnement (mot de passe de la base, clé secrète…) : fichier `.env` non commité ?
+| Conteneur | Contenu | Adresse |
+|-----------|---------|---------|
+| `client` | Front React + TypeScript | http://localhost:5173 |
+| `server` | Back Node.js + Express | http://localhost:3000 |
+| `db` | PostgreSQL | port 5432 |
+
+- Les `Dockerfile` utilisent **Node.js 26** (LTS).
+- Si PostgreSQL est installé sur le PC, l'arrêter avant (`sudo service postgresql stop`) : il utilise aussi le port 5432.
 
 ## Commandes
 

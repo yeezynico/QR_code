@@ -64,3 +64,14 @@ Ces règles s'appliquent à toute IA qui travaille sur le projet. Elles passent 
 - Si un secret a été commité par erreur : **ne pas pousser** et prévenir l'utilisateur.
   S'il a déjà été poussé, le considérer comme compromis : prévenir l'utilisateur pour qu'il soit changé.
 
+## 8. Ne jamais faire de régression de code
+
+**INTERDIT** : casser une fonctionnalité qui marchait avant la modification.
+
+- Toute modification doit garder intact ce qui fonctionne déjà : routes, composants, pages, données, tests.
+- Avant de modifier du code, vérifier ce qui l'utilise (appels, imports, routes, composants) pour ne rien casser ailleurs.
+- Lancer **tous** les tests existants avant et après la modification : ils doivent tous passer
+  (voir les [règles de tests](regles-tests.md)).
+- Ne jamais supprimer ni changer le comportement d'une fonctionnalité existante sans accord explicite de l'utilisateur.
+- Si une modification risque de casser quelque chose, **prévenir l'utilisateur** avant de la faire.
+- Si une régression est découverte, le dire tout de suite à l'utilisateur, avec ce qui est cassé.
