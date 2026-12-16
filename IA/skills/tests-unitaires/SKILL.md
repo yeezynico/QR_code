@@ -7,6 +7,7 @@ description: À utiliser pour écrire un test unitaire dans le projet QR_code (f
 
 Les conventions de test (outils, emplacement, règles) se trouvent dans
 [../../test/tests-unitaires.md](../../test/tests-unitaires.md). Ce skill décrit la **procédure**.
+Les obligations à respecter sont dans [../../rules/regles-tests.md](../../rules/regles-tests.md).
 
 ## Étapes
 

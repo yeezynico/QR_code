@@ -13,6 +13,7 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 | Back-end   | Node.js + Express |
 | Base de données | _à compléter_ |
 | Tests      | _à choisir_ (Jest ou Vitest) |
+| Docker     | prévu, `docker-compose.yml` à la racine ([back/docker.md](back/docker.md)) |
 
 ## Où trouver quoi
 
@@ -20,12 +21,17 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 |-----------------------------------------------|--------------------------------------------------|
 | Une page, un composant, l'interface           | [front/conventions.md](front/conventions.md)     |
 | Les règles fonctionnelles et d'organisation du front | [front/regles.md](front/regles.md) |
-| Une API, une route, la base de données        | [back/conventions.md](back/conventions.md)       |
+| **Le back-end (point d'entrée)**              | [back/index.md](back/index.md)                   |
+| La liste des API et ce qu'elles font          | [back/api.md](back/api.md)                       |
+| L'arborescence et les conventions du code back | [back/conventions.md](back/conventions.md)       |
+| Docker : où il est, à quoi il sert            | [back/docker.md](back/docker.md)                 |
 | Les tables, les champs, les liens entre données | [back/SQL/schema-base-de-donnees.md](back/SQL/schema-base-de-donnees.md) |
 | Ce que chaque rôle (admin, teacher, student) a le droit de faire | [back/droits-par-role.md](back/droits-par-role.md) |
 | Les couleurs, typos, le CSS, le responsive    | [style/charte.md](style/charte.md)               |
 | **Écrire un test unitaire**                   | [skills/tests-unitaires/SKILL.md](skills/tests-unitaires/SKILL.md), puis [test/tests-unitaires.md](test/tests-unitaires.md) |
 | **Règles obligatoires (à lire en premier)**   | [rules/regles-generales.md](rules/regles-generales.md) |
+| **Règles obligatoires du back**               | [rules/regles-back.md](rules/regles-back.md)     |
+| **Règles obligatoires des tests**             | [rules/regles-tests.md](rules/regles-tests.md)   |
 | Écrire un message de commit                   | [skills/conventions-commit/SKILL.md](skills/conventions-commit/SKILL.md) |
 | Ouvrir une pull request                       | [skills/pull-request/SKILL.md](skills/pull-request/SKILL.md) |
 | Savoir où ranger un nouveau fichier dans `IA/` | [organisation.md](organisation.md) |
@@ -42,11 +48,11 @@ IA/
 ├── index.md        ← vous êtes ici
 ├── organisation.md comment est rangé ce dossier
 ├── front/          conventions front-end
-├── back/           conventions back-end
+├── back/           back-end : index, API, conventions, droits, Docker
 │   └── SQL/        base de données
 ├── style/          charte graphique et CSS
 ├── test/           stratégie et règles de tests
-├── rules/          règles générales du projet
+├── rules/          règles obligatoires (générales, back, tests)
 ├── skills/         procédures réutilisables
 └── agents/         agents spécialisés
 ```
