@@ -6,7 +6,7 @@
 
 ## Où placer les tests
 _à compléter, par exemple :_
-- Back : `back/tests/`, avec le même nom que le fichier testé suivi de `.test` (`qrService.test.js`)
+- Back : `server/tests/`, avec le même nom que le fichier testé suivi de `.test` (`qrService.test.js`)
 - Front : à côté du composant (`Button.test.jsx`)
 
 ## Lancer les tests

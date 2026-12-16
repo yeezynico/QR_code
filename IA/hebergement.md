@@ -2,6 +2,22 @@
 
 > **Décidé.** Où tourne chaque partie de l'application une fois en ligne.
 
+## Local d'abord, en ligne ensuite
+
+- **Maintenant** : on développe **en local**, avec Docker ([back/docker.md](back/docker.md)).
+- **Plus tard, en bonus** : on met l'application en ligne sur les hébergeurs ci-dessous.
+- Pour que ce passage soit simple, tout ce qui change entre le local et l'hébergement (adresse de la base,
+  identifiants Mailtrap, adresse de l'API) passe par des **variables d'environnement**, jamais en dur dans le code.
+
+| Partie | En local | En ligne (bonus) |
+|--------|----------|------------------|
+| Front (`client/`) | `localhost`, dans Docker | Vercel |
+| Back (`server/`) | `localhost`, dans Docker | Render |
+| Base de données | PostgreSQL dans Docker | Supabase (PostgreSQL) |
+| Emails | Mailtrap (boîte de test) | Mailtrap |
+
+## Hébergeurs
+
 | Partie | Hébergeur | Ce qui y tourne |
 |--------|-----------|-----------------|
 | Front-end | **Vercel** | L'application React |

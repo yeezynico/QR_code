@@ -9,14 +9,26 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 
 | Élément    | Valeur          |
 |------------|-----------------|
-| Front-end  | React |
-| Back-end   | Node.js + Express |
+| Front-end  | React + TypeScript |
+| Back-end   | Node.js 26 + Express |
 | Base de données | PostgreSQL, hébergée sur Supabase |
 | Tests      | _à choisir_ (Jest ou Vitest) |
 | Temps réel | Socket.io ([back/temps-reel.md](back/temps-reel.md)) |
 | Emails     | Mailtrap ([back/emails.md](back/emails.md)) |
 | Hébergement | Vercel (front), Render (back), Supabase (BDD) ([hebergement.md](hebergement.md)) |
 | Docker     | prévu, `docker-compose.yml` à la racine ([back/docker.md](back/docker.md)) |
+
+## Organisation du dépôt
+
+```
+QR_code/
+├── docker-compose.yml   lance le projet en local
+├── client/              code du front React      → documenté dans IA/front/
+├── server/              code du back Express     → documenté dans IA/back/
+└── IA/                  documentation (ce dossier)
+```
+
+On développe **en local avec Docker** ; la mise en ligne est un bonus ([hebergement.md](hebergement.md)).
 
 ## Où trouver quoi
 
