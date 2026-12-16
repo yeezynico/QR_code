@@ -55,6 +55,7 @@ On développe **en local avec Docker** ; la mise en ligne est un bonus ([heberge
 | Savoir où ranger un nouveau fichier dans `IA/` | [organisation.md](organisation.md) |
 | Une procédure réutilisable (skill)            | [skills/](skills/)                               |
 | Un agent spécialisé (relecteur, testeur…)     | [agents/](agents/)                               |
+| Le résumé des demandes de chaque commit (règle 6) | [résuméPromp/](résuméPromp/)                 |
 
 **Exemple :** pour « fais un test unitaire du service de génération de QR code », lire
 `test/tests-unitaires.md` puis `back/conventions.md` (pour savoir où se trouve le code testé).
@@ -73,7 +74,8 @@ IA/
 ├── test/           stratégie et règles de tests
 ├── rules/          règles obligatoires (générales, back, tests)
 ├── skills/         procédures réutilisables
-└── agents/         agents spécialisés
+├── agents/         agents spécialisés
+└── résuméPromp/    résumé de la demande de chaque commit
 ```
 
 ## Mettre l'index à jour

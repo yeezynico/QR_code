@@ -1,0 +1,17 @@
+# Dépendances
+node_modules/
+
+# Variables d'environnement et secrets (règle 7 de IA/rules/regles-generales.md)
+.env*
+*.pem
+*.key
+
+# Builds
+dist/
+
+# Logs
+*.log
+
+# Système et éditeurs
+.DS_Store
+.idea/

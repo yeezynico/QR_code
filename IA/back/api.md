@@ -22,6 +22,12 @@ const attendances = await response.json();
 Légende de la colonne « Rôles » : `admin`, `teacher`, `student`. **à décider** : pas encore tranché,
 ne pas implémenter.
 
+## Santé du serveur
+
+| Méthode | Route | À quoi elle sert | Rôles |
+|---------|-------|------------------|-------|
+| GET | `/api/health` | Vérifier que le back répond : renvoie `{ "status": "ok" }` | tous (non connecté) |
+
 ## Authentification
 
 | Méthode | Route | À quoi elle sert | Rôles |

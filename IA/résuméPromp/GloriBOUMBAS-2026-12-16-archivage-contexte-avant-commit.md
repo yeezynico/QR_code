@@ -8,7 +8,7 @@
 
 Ajouter dans `IA/rules/regles-generales.md` une règle pour conserver le contexte
 du prompt dans un fichier Markdown daté, nommé selon le contexte et le nom de
-l'utilisateur, dans `résuméPromp/`, à chaque commit.
+l'utilisateur, dans `IA/résuméPromp/`, à chaque commit.
 
 ## Échanges et résultat
 
@@ -16,6 +16,6 @@ L'utilisateur a précisé que la note doit être créée avant le commit. La rè
 été ajustée pour créer et inclure cette note dans le commit concerné. L'utilisateur
 a ensuite demandé la création du dossier et de procéder au commit.
 
-Le dossier `résuméPromp/` et cette note sont préparés avec la mise à jour des
+Le dossier `IA/résuméPromp/` et cette note sont préparés avec la mise à jour des
 règles. Le commit reste en attente de l'autorisation explicite requise par les
 règles du dépôt.

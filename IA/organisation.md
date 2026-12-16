@@ -19,6 +19,9 @@ En plus, les dossiers **par domaine** contiennent les connaissances du projet :
 | `style/` | Charte graphique et CSS                                |
 | `test/`  | Outils et conventions de tests                         |
 
+Le dossier `résuméPromp/` garde un résumé de la demande de chaque commit
+(règle 6 de [rules/regles-generales.md](rules/regles-generales.md)).
+
 ## Où ranger une nouvelle information ?
 
 ```
