@@ -7,6 +7,7 @@
 
 ## Organisation React
 
+- Utiliser React avec TypeScript.
 - Organiser le code selon les principes de React en séparant les pages, les
   composants d'interface et les modules chargés des appels API.
 - Placer chaque responsabilité dans le type de module approprié et faire
