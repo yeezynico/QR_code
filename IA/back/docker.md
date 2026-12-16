@@ -1,7 +1,6 @@
 # Docker
 
-> **Statut : prévu, pas encore créé.** Ce fichier décrit le Docker qui sera ajouté au projet.
-> Ne pas créer les fichiers Docker sans l'accord de l'utilisateur ([../rules/regles-generales.md](../rules/regles-generales.md)).
+> **Statut : créé.** `docker-compose.yml` à la racine, un `Dockerfile` dans `client/` et dans `server/`.
 
 ## À quoi il sert
 
@@ -21,7 +20,6 @@ Le fichier `docker-compose.yml` sera à la **racine du projet**, et chaque parti
 QR_code/
 ├── docker-compose.yml   lance les conteneurs du projet
 ├── .env                 variables d'environnement en local (jamais commité)
-├── .env.example         modèle du .env, sans vraies valeurs (commité)
 ├── client/
 │   └── Dockerfile       conteneur du front React
 ├── server/
@@ -47,4 +45,24 @@ Une seule commande, `docker compose up`, lance **tout le projet** :
 
 ## Commandes
 
-_à compléter une fois le Docker créé_ (par exemple `docker compose up`).
+Première fois : créer un fichier `.env` à la racine du projet avec ces variables, en choisissant un mot de passe.
+Aucun fichier `.env*` n'est commité (règle 7 de [../rules/regles-generales.md](../rules/regles-generales.md)).
+
+```
+POSTGRES_USER=qrcode
+POSTGRES_PASSWORD=<à choisir>
+POSTGRES_DB=qrcode
+```
+
+| Commande | Ce qu'elle fait |
+|----------|-----------------|
+| `docker compose up` | Lance tout le projet (ajouter `-d` pour libérer le terminal) |
+| `docker compose up --build` | Relance en reconstruisant les images (après un changement de `package.json` ou de `Dockerfile`) |
+| `docker compose down` | Arrête et supprime les conteneurs (les données de la base sont gardées) |
+| `docker compose ps` | Liste les conteneurs et leur état |
+| `docker compose logs -f server` | Affiche les logs du back en direct |
+
+Le code de `client/` et de `server/` est relié aux conteneurs : une modification est prise en compte
+automatiquement, sans relancer Docker.
+
+La base utilise l'image `postgres:17-alpine`.

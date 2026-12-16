@@ -3,7 +3,7 @@
 ## Stack
 - React + **TypeScript**
 - Node.js 26 (LTS), dans Docker ([../back/docker.md](../back/docker.md))
-- Outil de build : _à compléter_
+- Outil de build : **Vite**
 
 ## Arborescence du code front
 Le code du front est dans le dossier **`client/`**, à la racine du projet

@@ -44,7 +44,7 @@ Ces règles s'appliquent à toute IA qui travaille sur le projet. Elles passent 
 
 ## 6. Archiver le contexte après chaque commit
 
-- Avant chaque commit autorisé, créer un fichier Markdown dans `résuméPromp/` et l'inclure dans ce même commit.
+- Avant chaque commit autorisé, créer un fichier Markdown dans `IA/résuméPromp/` et l'inclure dans ce même commit.
 - Nommer le fichier en commençant par le nom configuré dans Git (`git config user.name`), puis la date et le contexte résumé en kebab-case : `<nom>-<AAAA-MM-JJ>-<contexte>.md`. En cas de doublon, ajouter un numéro avant l'extension.
 - Y noter le contexte, le message prévu pour le commit, la demande initiale de l'utilisateur ainsi qu'un résumé concis de cette demande et de la réponse de l'IA.
 - Ne jamais inclure le raisonnement interne détaillé de l'IA. Exclure ou masquer les secrets et les données personnelles ou sensibles.
@@ -53,7 +53,7 @@ Ces règles s'appliquent à toute IA qui travaille sur le projet. Elles passent 
 
 **INTERDIT** : `git add`, `git commit` ou `git push` de :
 
-- `.env` et ses variantes (`.env.local`, `.env.production`…). Seul un `.env.example` **sans vraies valeurs** est autorisé ;
+- **tous** les fichiers `.env*`, dans n'importe quel dossier : `.env`, `.env.local`, `.env.production`, et même `.env.example` ;
 - `node_modules/` ;
 - toute donnée sensible : mots de passe, clés API, tokens, clé secrète JWT, identifiants de la base,
   clés privées (`*.pem`, `*.key`), sauvegardes de la base, données réelles d'utilisateurs.
