@@ -2,7 +2,9 @@
 
 ## Stack
 - Node.js + Express
-- Base de données : _à compléter_ (voir le dossier [SQL/](SQL/))
+- Base de données : PostgreSQL sur Supabase (voir le dossier [SQL/](SQL/))
+- Temps réel : Socket.io ([temps-reel.md](temps-reel.md))
+- Emails : Mailtrap ([emails.md](emails.md))
 
 ## Arborescence du code back
 _à compléter, par exemple :_

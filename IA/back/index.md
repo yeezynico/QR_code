@@ -30,6 +30,12 @@ Pour chaque appel, le back :
 
 La liste des appels API et ce que fait chacun est dans [api.md](api.md).
 
+En plus des appels API, le back :
+- envoie des informations **en temps réel** au front avec **Socket.io** ([temps-reel.md](temps-reel.md)) ;
+- envoie des **emails** avec **Mailtrap** ([emails.md](emails.md)).
+
+Le back est hébergé sur **Render**, la base PostgreSQL sur **Supabase** ([../hebergement.md](../hebergement.md)).
+
 ## Où trouver quoi
 
 | Si la tâche concerne…                              | Lire                                                     |
@@ -39,7 +45,10 @@ La liste des appels API et ce que fait chacun est dans [api.md](api.md).
 | L'arborescence du code, où ranger un fichier       | [conventions.md](conventions.md)                         |
 | Ce que chaque rôle a le droit de faire             | [droits-par-role.md](droits-par-role.md)                 |
 | Les tables, les champs, les liens entre données    | [SQL/schema-base-de-donnees.md](SQL/schema-base-de-donnees.md) |
+| Le temps réel (Socket.io)                          | [temps-reel.md](temps-reel.md)                           |
+| L'envoi d'emails (Mailtrap, mot de passe oublié)   | [emails.md](emails.md)                                   |
 | Docker : où il est, à quoi il sert                 | [docker.md](docker.md)                                   |
+| L'hébergement (Render, Supabase, Vercel)           | [../hebergement.md](../hebergement.md)                   |
 | Écrire un test unitaire du back                    | [../skills/tests-unitaires/SKILL.md](../skills/tests-unitaires/SKILL.md), puis [../test/tests-unitaires.md](../test/tests-unitaires.md) |
 | Les règles générales du projet                     | [../rules/regles-generales.md](../rules/regles-generales.md) |
 
@@ -55,6 +64,8 @@ back/
 ├── api.md                   liste des appels API
 ├── conventions.md           arborescence et conventions du code back
 ├── droits-par-role.md       droits de chaque rôle
+├── temps-reel.md            Socket.io
+├── emails.md                envoi d'emails (Mailtrap)
 ├── docker.md                Docker : emplacement et rôle
 └── SQL/
     └── schema-base-de-donnees.md

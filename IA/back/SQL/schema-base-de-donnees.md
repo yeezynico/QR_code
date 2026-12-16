@@ -136,6 +136,7 @@ Résumé ci-dessous. Le détail complet des droits (autorisé, interdit, à déc
 
 ## Questions ouvertes
 
-- [ ] Choix de la base de données (PostgreSQL, MySQL…)
+- [x] Choix de la base de données : **PostgreSQL**, hébergée sur **Supabase** (voir [../../hebergement.md](../../hebergement.md))
+- [ ] Où stocker les jetons de « mot de passe oublié » ? (voir [../emails.md](../emails.md))
 - [ ] Le QR code change-t-il toutes les X secondes ? Si non, la table `qr_codes` peut être remplacée par un champ `token` dans `sessions`.
 - [ ] La signature : tracée au doigt (image à stocker) ou simple bouton « Je suis présent » ?

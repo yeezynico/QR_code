@@ -18,7 +18,8 @@ Elles complètent les [règles générales](regles-generales.md), qui passent av
 
 ## 3. Vérifier la connexion et le rôle
 
-- Toute route (sauf la connexion) vérifie que l'utilisateur est connecté.
+- Toute route (sauf la connexion et le mot de passe oublié) vérifie que l'utilisateur est connecté.
+- Toute connexion Socket.io vérifie aussi que l'utilisateur est connecté.
 - Toute route vérifie le rôle selon [../back/droits-par-role.md](../back/droits-par-role.md).
 
 ## 4. Ranger le code à sa place
