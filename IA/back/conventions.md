@@ -19,4 +19,6 @@ back/
 - _à compléter_
 
 ## Voir aussi
+- Index du back : [index.md](index.md)
+- Liste des API : [api.md](api.md)
 - Tests unitaires : [../test/tests-unitaires.md](../test/tests-unitaires.md)
