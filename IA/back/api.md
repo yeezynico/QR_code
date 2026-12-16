@@ -9,7 +9,8 @@
 
 - Le front appelle l'API avec `fetch`, le back répond en **JSON**.
 - Toutes les routes commencent par `/api`, style **REST**, noms en anglais.
-- Toutes les routes, sauf la connexion, demandent d'être connecté.
+- Toutes les routes, sauf la connexion et le mot de passe oublié, demandent d'être connecté.
+- Les mises à jour en direct passent par Socket.io, pas par l'API : voir [temps-reel.md](temps-reel.md).
 
 Exemple d'appel depuis React :
 
@@ -28,6 +29,8 @@ ne pas implémenter.
 | POST | `/api/auth/login` | Se connecter avec email et mot de passe | tous (non connecté) |
 | POST | `/api/auth/logout` | Se déconnecter | tous |
 | GET | `/api/auth/me` | Récupérer l'utilisateur connecté (nom, rôle, classe) | tous |
+| POST | `/api/auth/forgot-password` | Demander un email pour réinitialiser son mot de passe ([emails.md](emails.md)) | tous (non connecté) |
+| POST | `/api/auth/reset-password` | Choisir un nouveau mot de passe avec le jeton reçu par email | tous (non connecté) |
 
 Méthode d'authentification (token JWT ou cookie de session) : _à décider_.
 

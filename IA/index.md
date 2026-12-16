@@ -11,8 +11,11 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 |------------|-----------------|
 | Front-end  | React |
 | Back-end   | Node.js + Express |
-| Base de données | _à compléter_ |
+| Base de données | PostgreSQL, hébergée sur Supabase |
 | Tests      | _à choisir_ (Jest ou Vitest) |
+| Temps réel | Socket.io ([back/temps-reel.md](back/temps-reel.md)) |
+| Emails     | Mailtrap ([back/emails.md](back/emails.md)) |
+| Hébergement | Vercel (front), Render (back), Supabase (BDD) ([hebergement.md](hebergement.md)) |
 | Docker     | prévu, `docker-compose.yml` à la racine ([back/docker.md](back/docker.md)) |
 
 ## Où trouver quoi
@@ -24,6 +27,9 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 | La liste des API et ce qu'elles font          | [back/api.md](back/api.md)                       |
 | L'arborescence et les conventions du code back | [back/conventions.md](back/conventions.md)       |
 | Docker : où il est, à quoi il sert            | [back/docker.md](back/docker.md)                 |
+| Le temps réel (Socket.io)                     | [back/temps-reel.md](back/temps-reel.md)         |
+| L'envoi d'emails (Mailtrap, mot de passe oublié) | [back/emails.md](back/emails.md)              |
+| L'hébergement (Vercel, Render, Supabase)      | [hebergement.md](hebergement.md)                 |
 | Les tables, les champs, les liens entre données | [back/SQL/schema-base-de-donnees.md](back/SQL/schema-base-de-donnees.md) |
 | Ce que chaque rôle (admin, teacher, student) a le droit de faire | [back/droits-par-role.md](back/droits-par-role.md) |
 | Les couleurs, typos, le CSS, le responsive    | [style/charte.md](style/charte.md)               |
@@ -46,8 +52,9 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 IA/
 ├── index.md        ← vous êtes ici
 ├── organisation.md comment est rangé ce dossier
+├── hebergement.md  où est hébergée chaque partie
 ├── front/          conventions front-end
-├── back/           back-end : index, API, conventions, droits, Docker
+├── back/           back-end : index, API, conventions, droits, temps réel, emails, Docker
 │   └── SQL/        base de données
 ├── style/          charte graphique et CSS
 ├── test/           stratégie et règles de tests
