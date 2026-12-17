@@ -42,7 +42,7 @@ Le back est hébergé sur **Render**, la base PostgreSQL sur **Supabase** ([../h
 |----------------------------------------------------|----------------------------------------------------------|
 | **Règles obligatoires du back (à lire en premier)** | [../rules/regles-back.md](../rules/regles-back.md)      |
 | La liste des API et ce qu'elles font               | [api.md](api.md)                                         |
-| L'arborescence du code, où ranger un fichier       | [conventions.md](conventions.md)                         |
+| La structure du code (routes, middlewares, controllers, models, tests), où ranger un fichier | [conventions.md](conventions.md) |
 | Ce que chaque rôle a le droit de faire             | [droits-par-role.md](droits-par-role.md)                 |
 | Les tables, les champs, les liens entre données    | [SQL/schema-base-de-donnees.md](SQL/schema-base-de-donnees.md) |
 | Le temps réel (Socket.io)                          | [temps-reel.md](temps-reel.md)                           |

@@ -28,7 +28,8 @@ CREATE TABLE users (
 CREATE TABLE sessions (
     id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     subject    text NOT NULL,
-    teacher_id integer NOT NULL REFERENCES users (id),
+    -- supprimer l'intervenant supprime ses sessions
+    teacher_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     class_id   integer NOT NULL REFERENCES classes (id),
     start_at   timestamptz NOT NULL,
     end_at     timestamptz NOT NULL,
@@ -38,8 +39,9 @@ CREATE TABLE sessions (
 -- Feuille d'émargement
 CREATE TABLE attendances (
     id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    session_id integer NOT NULL REFERENCES sessions (id),
-    student_id integer NOT NULL REFERENCES users (id),
+    -- supprimer la session ou l'étudiant supprime ses présences
+    session_id integer NOT NULL REFERENCES sessions (id) ON DELETE CASCADE,
+    student_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     status     text NOT NULL CHECK (status IN ('present', 'absent', 'late')),
     signed_at  timestamptz, -- vide si l'étudiant n'a pas signé (absent)
     -- un étudiant ne signe qu'une seule fois par session
@@ -49,7 +51,7 @@ CREATE TABLE attendances (
 -- QR codes affichés pendant une session, valables 5 minutes
 CREATE TABLE qr_codes (
     id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    session_id integer NOT NULL REFERENCES sessions (id),
+    session_id integer NOT NULL REFERENCES sessions (id) ON DELETE CASCADE,
     token      text NOT NULL UNIQUE, -- valeur aléatoire contenue dans le QR code
     created_at timestamptz NOT NULL DEFAULT now(),
     expires_at timestamptz NOT NULL, -- created_at + 5 minutes, calculé par le back

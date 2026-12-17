@@ -12,7 +12,7 @@ QR_code est un projet d'école (IPSSI) : une application qui permet de **génér
 | Front-end  | React + TypeScript |
 | Back-end   | Node.js 26 + Express |
 | Base de données | PostgreSQL, hébergée sur Supabase |
-| Tests      | _à choisir_ (Jest ou Vitest) |
+| Tests      | Back : Vitest + supertest ; front : _à choisir_ |
 | Temps réel | Socket.io ([back/temps-reel.md](back/temps-reel.md)) |
 | Emails     | Mailtrap ([back/emails.md](back/emails.md)) |
 | Hébergement | Vercel (front), Render (back), Supabase (BDD) ([hebergement.md](hebergement.md)) |
