@@ -39,9 +39,10 @@ Légende : ✅ autorisé · ❌ interdit · **à décider** : pas encore tranch�
 
 | Action | admin | teacher | student |
 |--------|-------|---------|---------|
-| Créer une session | **à décider** | ✅ (pour sa classe) | ❌ |
-| Modifier ou supprimer une session | **à décider** | ✅ (ses sessions) | ❌ |
-| Voir les sessions | ✅ (toutes) | ✅ (les siennes) | **à décider** (celles de sa classe ?) |
+| Créer une session | ❌ | ✅ (pour sa classe) | ❌ |
+| Modifier ou supprimer une session | ❌ | ✅ (ses sessions) | ❌ |
+| Voir les sessions | ✅ (toutes) | ✅ (les siennes) | ✅ (celles de sa classe) |
+| Voir le détail d'une session | ✅ | ✅ (ses sessions) | ❌ |
 
 ### QR code (`qr_codes`)
 
@@ -55,7 +56,7 @@ Légende : ✅ autorisé · ❌ interdit · **à décider** : pas encore tranch�
 | Action | admin | teacher | student |
 |--------|-------|---------|---------|
 | Signer sa présence | ❌ | ❌ | ✅ (sessions de sa classe uniquement) |
-| Consulter les présences | ✅ (toutes) | ✅ (ses sessions) | ✅ (les siennes) |
+| Consulter les présences | ✅ (toutes) | ✅ (ses sessions) | ✅ (les siennes uniquement, jamais celles des autres étudiants) |
 | Corriger une présence (oubli, absence justifiée) | **à décider** | **à décider** | ❌ |
 | Exporter les feuilles d'émargement (PDF, CSV) | **à décider** | **à décider** | ❌ |
 
@@ -73,9 +74,9 @@ Ces vérifications découlent du tableau ci-dessus :
 - [ ] Un admin peut-il créer un autre admin ? (Supprimer : **oui**, n'importe quel compte, décidé le 2026-12-17.)
 - [ ] Comment empêcher la suppression du dernier admin ? (Aujourd'hui, rien ne l'empêche.)
 - [ ] Un seul niveau d'admin, ou un `super_admin` au-dessus d'un `admin` aux droits limités ?
-- [ ] L'admin peut-il créer, modifier ou supprimer des sessions ?
+- [x] L'admin peut-il créer, modifier ou supprimer des sessions ? **Non**, il les consulte seulement (décidé le 2026-12-17).
 - [ ] Qui peut corriger une présence : l'admin, l'intervenant, les deux ?
 - [ ] Qui peut exporter les feuilles d'émargement, et dans quel format ?
-- [ ] L'étudiant voit-il le planning des sessions de sa classe ?
+- [x] L'étudiant voit-il le planning des sessions de sa classe ? **Oui** (décidé le 2026-12-17).
 - [ ] Chacun peut-il modifier son propre profil et son mot de passe ?
 - [ ] Un étudiant peut-il signer en dehors de l'horaire de la session (avant `start_at`, après `end_at`) ?

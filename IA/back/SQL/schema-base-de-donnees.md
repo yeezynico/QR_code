@@ -111,7 +111,7 @@ erDiagram
 | id | integer | 900 | clé primaire |
 | session_id | integer → `sessions.id` | 45 | |
 | student_id | integer → `users.id` | 12 | utilisateur de rôle `student` |
-| status | `present` / `absent` / `late` | present | |
+| status | `present` / `absent` / `late` | present | `absent` = « pas signé », la valeur par défaut créée au lancement du QR code |
 | signed_at | datetime | 2026-12-16 09:04 | vide si l'étudiant n'a pas signé |
 
 Pas de colonne `signature` : l'étudiant signe avec un simple bouton « présent ».
