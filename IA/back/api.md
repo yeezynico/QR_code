@@ -10,7 +10,8 @@
 - Le front appelle l'API avec `fetch`, le back répond en **JSON**.
 - Toutes les routes commencent par `/api`, style **REST**, noms en anglais.
 - Toutes les routes, sauf la connexion et le mot de passe oublié, demandent d'être connecté.
-- Les mises à jour en direct passent par Socket.io, pas par l'API : voir [temps-reel.md](temps-reel.md).
+- Les mises à jour en direct passent par Socket.io, pas par l'API : voir [temps-reel.md](temps-reel.md)
+  (événement `attendance:signed` quand un étudiant signe).
 
 Exemple d'appel depuis React :
 
@@ -24,7 +25,7 @@ ne pas implémenter.
 
 ## CORS
 
-> **Statut : codé** (paquet `cors`, dans `server/src/app.ts`).
+> **Statut : codé** (paquet `cors`, dans `server/src/middlewares/cors.ts`).
 
 Le navigateur bloque un appel vers un autre domaine si le back ne l'autorise pas. Seul le front est autorisé.
 
@@ -37,7 +38,7 @@ Le navigateur bloque un appel vers un autre domaine si le back ne l'autorise pas
 - Méthodes autorisées : `GET`, `POST`, `PATCH`, `DELETE`. En-têtes autorisés : `Content-Type`, `Authorization`.
 - Pas de cookies : le token JWT passe dans l'en-tête `Authorization`.
 - Une autre origine ne reçoit aucun en-tête `Access-Control-Allow-Origin` : le navigateur bloque la réponse.
-- Socket.io aura sa propre configuration CORS, avec la même variable ([temps-reel.md](temps-reel.md)).
+- Socket.io utilise la même règle et la même variable (`middlewares/cors.ts`, voir [temps-reel.md](temps-reel.md)).
 
 ## Santé du serveur
 

@@ -3,6 +3,7 @@ import * as attendancesModel from '../models/attendances.model.js';
 import * as qrCodesModel from '../models/qr-codes.model.js';
 import { HttpError } from '../middlewares/errorHandler.js';
 import { getSessionFor } from './sessions.controller.js';
+import { emitToSession } from '../socket.js';
 
 // Routes des présences : droits dans IA/back/droits-par-role.md
 // Un étudiant ne voit que ses propres présences, jamais celles des autres.
@@ -24,6 +25,14 @@ export async function sign(req: Request, res: Response) {
 
   const attendance = await attendancesModel.sign(qrCode.session_id, me.id);
   if (!attendance) throw new HttpError(409, 'Vous avez déjà signé pour cette session');
+
+  // En direct : le prof et l'admin qui suivent la session voient la signature arriver.
+  // Même format qu'une ligne de la feuille d'émargement (GET /api/sessions/:id/attendances).
+  emitToSession(qrCode.session_id, 'attendance:signed', {
+    ...attendance,
+    last_name: me.last_name,
+    first_name: me.first_name,
+  });
 
   res.status(201).json(attendance);
 }
