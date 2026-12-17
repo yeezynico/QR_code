@@ -56,6 +56,8 @@ On développe **en local avec Docker** ; la mise en ligne est un bonus ([heberge
 | Une procédure réutilisable (skill)            | [skills/](skills/)                               |
 | Un agent spécialisé (relecteur, testeur…)     | [agents/](agents/)                               |
 | Le résumé des demandes de chaque commit (règle 6) | [résuméPromp/](résuméPromp/)                 |
+| Résumé de ce travail front/style               | [GloriBOUMBAS-2026-12-17-structure-et-style-front.md](résuméPromp/GloriBOUMBAS-2026-12-17-structure-et-style-front.md) |
+| Résumé de l'archivage des prompts front        | [GloriBOUMBAS-2026-12-17-archivage-prompts-front.md](résuméPromp/GloriBOUMBAS-2026-12-17-archivage-prompts-front.md) |
 
 **Exemple :** pour « fais un test unitaire du service de génération de QR code », lire
 `test/tests-unitaires.md` puis `back/conventions.md` (pour savoir où se trouve le code testé).
