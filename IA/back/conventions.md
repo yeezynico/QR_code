@@ -22,14 +22,14 @@ server/
 │   ├── index.ts            lance le serveur (app.listen)
 │   ├── app.ts              crée l'application Express et branche les middlewares et les routes
 │   ├── routes/             les URL de l'API et qui a le droit de les appeler
-│   │   ├── auth.routes.ts  POST /api/auth/login
+│   │   ├── auth.routes.ts  login, logout, me
 │   │   └── users.routes.ts
 │   ├── middlewares/        ce qui passe avant ou après chaque requête
 │   │   ├── logger.ts       une ligne de log par requête (200, 201, 400, 403…)
 │   │   ├── auth.ts         requireAuth (connecté ?) et requireRole (bon rôle ?)
 │   │   └── errorHandler.ts HttpError, et toute erreur → { "error": "message" }
 │   ├── controllers/        vérifie les données, appelle le model, renvoie la réponse
-│   │   ├── auth.controller.ts  login : vérifie le mot de passe, crée le token JWT
+│   │   ├── auth.controller.ts  login (vérifie le mot de passe, crée le token JWT), logout, me
 │   │   └── users.controller.ts
 │   └── models/             les requêtes SQL
 │       ├── db.ts           connexion à PostgreSQL, partagée par tous les models
