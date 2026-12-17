@@ -38,6 +38,13 @@ ne pas implémenter.
 | POST | `/api/auth/forgot-password` | Demander un email pour réinitialiser son mot de passe ([emails.md](emails.md)) | tous (non connecté) |
 | POST | `/api/auth/reset-password` | Choisir un nouveau mot de passe avec le jeton reçu par email | tous (non connecté) |
 
+> **Statut : codé** pour `login`, `logout` et `me`. `forgot-password` et `reset-password` ne sont **pas encore codées** :
+> il manque la table des jetons de réinitialisation et l'envoi d'emails ([emails.md](emails.md)).
+
+- `POST /api/auth/logout` → 204. Avec un token JWT, le serveur ne garde rien : se déconnecter, c'est
+  **supprimer le token côté front**. La route confirme la déconnexion et la logue. 401 sans token.
+- `GET /api/auth/me` → 200 avec l'utilisateur connecté (sans `password_hash`). 401 sans token.
+
 Méthode d'authentification : **token JWT** (décidé le 2026-12-17).
 
 - Le front envoie le token dans l'en-tête `Authorization: Bearer <token>` à chaque appel.

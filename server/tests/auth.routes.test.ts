@@ -3,7 +3,7 @@ import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import * as usersModel from '../src/models/users.model.js';
 import { app } from '../src/app.js';
-import { TEST_JWT_SECRET, fakeUsers } from './helpers.js';
+import { ADMIN, STUDENT, TEST_JWT_SECRET, bearer, fakeUsers } from './helpers.js';
 
 // La base de données n'est jamais appelée : le model est simulé
 vi.mock('../src/models/users.model.js', () => ({
@@ -153,5 +153,34 @@ describe('Logs du login', () => {
     ].join('\n');
     expect(logs).not.toContain('bonmotdepasse');
     expect(logs).not.toContain(res.body.token);
+  });
+});
+
+describe('GET /api/auth/me', () => {
+  it("doit renvoyer 200 et l'utilisateur connecté", async () => {
+    const res = await request(app).get('/api/auth/me').set('Authorization', bearer(ADMIN));
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(fakeUsers[ADMIN]);
+  });
+
+  it('doit renvoyer 401 sans token', async () => {
+    const res = await request(app).get('/api/auth/me');
+
+    expect(res.status).toBe(401);
+  });
+});
+
+describe('POST /api/auth/logout', () => {
+  it('doit renvoyer 204 pour un utilisateur connecté', async () => {
+    const res = await request(app).post('/api/auth/logout').set('Authorization', bearer(STUDENT));
+
+    expect(res.status).toBe(204);
+  });
+
+  it('doit renvoyer 401 sans token', async () => {
+    const res = await request(app).post('/api/auth/logout');
+
+    expect(res.status).toBe(401);
   });
 });
