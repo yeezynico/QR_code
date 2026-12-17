@@ -18,11 +18,12 @@ Il n'y a pas de dossier `services` (décidé le 2026-12-17).
 server/
 ├── Dockerfile              construction du conteneur du back
 ├── db/init.sql             création des tables PostgreSQL
+├── db/seed.ts              comptes de test pour le local (npm run seed)
 ├── src/
 │   ├── index.ts            lance le serveur (app.listen)
 │   ├── app.ts              crée l'application Express et branche les middlewares et les routes
 │   ├── routes/             les URL de l'API et qui a le droit de les appeler
-│   │   ├── auth.routes.ts  POST /api/auth/login
+│   │   ├── auth.routes.ts  login, logout, me
 │   │   ├── users.routes.ts
 │   │   └── classes.routes.ts
 │   ├── middlewares/        ce qui passe avant ou après chaque requête
@@ -30,7 +31,7 @@ server/
 │   │   ├── auth.ts         requireAuth (connecté ?) et requireRole (bon rôle ?)
 │   │   └── errorHandler.ts HttpError, getId, getBody, et toute erreur → { "error": "message" }
 │   ├── controllers/        vérifie les données, appelle le model, renvoie la réponse
-│   │   ├── auth.controller.ts  login : vérifie le mot de passe, crée le token JWT
+│   │   ├── auth.controller.ts  login (vérifie le mot de passe, crée le token JWT), logout, me
 │   │   ├── users.controller.ts
 │   │   └── classes.controller.ts
 │   └── models/             les requêtes SQL

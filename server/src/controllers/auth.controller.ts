@@ -40,3 +40,15 @@ export async function login(req: Request, res: Response) {
   res.locals.user = userWithoutPassword; // pour que le logger écrive qui s'est connecté
   res.status(200).json({ token, user: userWithoutPassword });
 }
+
+// GET /api/auth/me → 200 : l'utilisateur connecté (sans password_hash)
+export async function me(_req: Request, res: Response) {
+  res.status(200).json(res.locals.user);
+}
+
+// POST /api/auth/logout → 204
+// Avec un token JWT, le serveur ne garde rien en mémoire : se déconnecter, c'est
+// supprimer le token côté front. Cette route sert à confirmer la déconnexion (et à la loguer).
+export async function logout(_req: Request, res: Response) {
+  res.status(204).end();
+}

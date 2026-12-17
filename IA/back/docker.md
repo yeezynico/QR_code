@@ -73,6 +73,25 @@ La base utilise l'image `postgres:17-alpine`.
 Au **premier lancement** (base vide), le conteneur `db` exécute [`server/db/init.sql`](../../server/db/init.sql),
 qui crée les tables décrites dans [SQL/schema-base-de-donnees.md](SQL/schema-base-de-donnees.md).
 
+## Comptes de test (seed)
+
+[`server/db/seed.ts`](../../server/db/seed.ts) crée des comptes pour se connecter en local :
+
+```
+docker compose exec server npm run seed
+```
+
+| Identifiant | Mot de passe | Rôle |
+|-------------|--------------|------|
+| `admin@test.fr` | `12345678` | admin |
+| `test@test.fr` | `12345678` | student (classe « Classe test ») |
+
+- Le script peut être relancé sans risque : un compte qui existe déjà n'est pas recréé.
+- ⚠️ Mots de passe connus de tous : **uniquement en local**, jamais sur la base en ligne (Supabase).
+  Le script refuse de se lancer si `NODE_ENV=production`.
+
+## Rejouer la création des tables
+
 Le script n'est **pas** rejoué si la base contient déjà des données. Après une modification de `init.sql` :
 
 ```
