@@ -52,6 +52,7 @@ Aucun fichier `.env*` n'est commité (règle 7 de [../rules/regles-generales.md]
 POSTGRES_USER=qrcode
 POSTGRES_PASSWORD=<à choisir>
 POSTGRES_DB=qrcode
+JWT_SECRET=<longue chaîne aléatoire, ex. : openssl rand -hex 32>
 ```
 
 | Commande | Ce qu'elle fait |

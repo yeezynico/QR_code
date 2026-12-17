@@ -38,9 +38,17 @@ ne pas implémenter.
 | POST | `/api/auth/forgot-password` | Demander un email pour réinitialiser son mot de passe ([emails.md](emails.md)) | tous (non connecté) |
 | POST | `/api/auth/reset-password` | Choisir un nouveau mot de passe avec le jeton reçu par email | tous (non connecté) |
 
-Méthode d'authentification (token JWT ou cookie de session) : _à décider_.
+Méthode d'authentification : **token JWT** (décidé le 2026-12-17).
+
+- Le front envoie le token dans l'en-tête `Authorization: Bearer <token>` à chaque appel.
+- Le token est signé en HS256 avec la variable d'environnement `JWT_SECRET` ; il contient l'id de
+  l'utilisateur dans `sub`. Il sera créé par `POST /api/auth/login` (pas encore codée).
+- Le middleware `requireAuth` (`server/src/middlewares/auth.ts`) vérifie le token puis relit l'utilisateur
+  en base : un compte supprimé ou un rôle modifié est pris en compte tout de suite.
 
 ## Utilisateurs (`users`)
+
+> **Statut : codé** (`server/src/routes/users.routes.ts`), sauf `PATCH /api/users/me` (à décider).
 
 | Méthode | Route | À quoi elle sert | Rôles |
 |---------|-------|------------------|-------|
@@ -51,7 +59,23 @@ Méthode d'authentification (token JWT ou cookie de session) : _à décider_.
 | DELETE | `/api/users/:id` | Supprimer un utilisateur | `admin` |
 | PATCH | `/api/users/me` | Modifier son propre profil ou mot de passe | **à décider** |
 
-Créer ou supprimer un autre admin : **à décider**.
+- **Supprimer** un compte : un admin peut supprimer n'importe quel compte, quel que soit son rôle
+  (admin compris). Ses sessions et présences sont supprimées **en cascade** (voir `server/db/init.sql`).
+- **Créer** un admin (ou passer un utilisateur en admin) : **à décider**. En attendant, le back répond 403.
+- Champs acceptés en POST et PATCH : `last_name`, `first_name`, `email`, `password`, `role`, `class_id`.
+  Tout autre champ (ex. `password_hash`) → 400. L'email est enregistré en minuscules.
+- Mot de passe : **8 caractères minimum** (et 72 octets maximum, limite de bcrypt). Il est hashé avec bcrypt.
+- `password_hash` n'est jamais renvoyé.
+
+Codes de réponse :
+
+| Route | Succès | Erreurs possibles |
+|-------|--------|-------------------|
+| `GET /api/users` | 200 (liste) | 401, 403 (student), 500 |
+| `GET /api/users/:id` | 200 (utilisateur) | 400 (id invalide), 401, 403 (non admin), 404, 500 |
+| `POST /api/users` | 201 (utilisateur créé) | 400 (champ manquant ou invalide, classe inexistante), 401, 403 (non admin, ou création d'un admin), 409 (email déjà utilisé), 500 |
+| `PATCH /api/users/:id` | 200 (utilisateur modifié) | 400 (id ou champ invalide, aucun champ, rôle et classe incohérents), 401, 403 (non admin, ou passage en admin), 404, 409 (email déjà utilisé), 500 |
+| `DELETE /api/users/:id` | 204 (pas de contenu) | 400 (id invalide), 401, 403 (non admin), 404, 500 |
 
 ## Classes (`classes`)
 
@@ -127,8 +151,44 @@ Réponses :
 Signer en dehors de l'horaire de la session : **à décider**
 (voir [droits-par-role.md](droits-par-role.md)).
 
+## Format des erreurs
+
+Toutes les erreurs ont le même format (décidé le 2026-12-17) :
+
+```json
+{ "error": "message lisible" }
+```
+
+| Code | Sens |
+|------|------|
+| 200 | OK |
+| 201 | Ressource créée |
+| 204 | OK, pas de contenu (suppression) |
+| 400 | Requête mal formée : champ manquant ou invalide, JSON invalide |
+| 401 | Non connecté : token absent, invalide ou expiré |
+| 403 | Connecté, mais le rôle n'a pas le droit ([droits-par-role.md](droits-par-role.md)) |
+| 404 | Ressource ou route introuvable |
+| 409 | Conflit (ex. email déjà utilisé) |
+| 500 | Erreur interne du serveur (le détail est dans les logs, jamais dans la réponse) |
+
+## Logs
+
+Le middleware `server/src/middlewares/logger.ts` écrit **une ligne par requête**, à la fin de la réponse :
+
+```
+[2026-12-17T10:00:00.000Z] INFO  POST /api/users 201 12ms user=1(admin)
+[2026-12-17T10:00:01.000Z] WARN  GET /api/users 403 3ms user=7(student) - Accès refusé : rôle student non autorisé
+[2026-12-17T10:00:02.000Z] ERROR GET /api/users 500 5ms user=1(admin) - Erreur interne du serveur
+```
+
+- Niveau selon le code : 2xx → `INFO` (`console.log`), 4xx → `WARN` (`console.warn`), 5xx → `ERROR` (`console.error`).
+- Pour une erreur, le motif (le même que dans `{ "error": ... }`) est ajouté en fin de ligne.
+  Pour une 500, le détail de l'erreur (pile d'appels) est aussi écrit, mais jamais renvoyé au front.
+- Le corps de la requête n'est **jamais** écrit : il peut contenir un mot de passe.
+- Voir les logs en local : `docker compose logs -f server`.
+
 ## Questions ouvertes
 
-- [ ] Authentification : token JWT ou cookie de session ?
+- [x] Authentification : **token JWT**.
 - [ ] Les routes marquées **à décider** ci-dessus (elles suivent les questions ouvertes de [droits-par-role.md](droits-par-role.md)).
-- [ ] Format des erreurs renvoyées (ex. `{ "error": "message" }`) ?
+- [x] Format des erreurs renvoyées : `{ "error": "message" }`.

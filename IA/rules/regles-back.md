@@ -24,7 +24,7 @@ Elles complètent les [règles générales](regles-generales.md), qui passent av
 
 ## 4. Ranger le code à sa place
 
-- La logique métier va dans les **services**, pas dans les routes
+- La logique métier va dans les **controllers**, pas dans les routes ; les requêtes SQL vont dans les **models**
   (voir [../back/conventions.md](../back/conventions.md)).
 
 ## 5. Protéger les données

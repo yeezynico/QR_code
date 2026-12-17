@@ -6,23 +6,81 @@
 - Temps réel : Socket.io ([temps-reel.md](temps-reel.md))
 - Emails : Mailtrap ([emails.md](emails.md))
 
-## Arborescence du code back
+## Structure du code back (Node.js + Express)
+
 Le code du back est dans le dossier **`server/`**, à la racine du projet
 (à ne pas confondre avec `IA/back/`, qui est la documentation).
 
-_à compléter, par exemple :_
+Le code est rangé en **5 dossiers** : `routes`, `middlewares`, `controllers`, `models` et `tests`.
+Il n'y a pas de dossier `services` (décidé le 2026-12-17).
+
 ```
 server/
-├── Dockerfile        construction du conteneur du back
-├── db/init.sql       création des tables PostgreSQL
-├── src/routes/       définition des routes de l'API
-├── src/controllers/  logique des requêtes
-├── src/services/     logique métier (génération / lecture de QR code)
-└── src/models/       accès aux données
+├── Dockerfile              construction du conteneur du back
+├── db/init.sql             création des tables PostgreSQL
+├── src/
+│   ├── index.ts            lance le serveur (app.listen)
+│   ├── app.ts              crée l'application Express et branche les middlewares et les routes
+│   ├── routes/             les URL de l'API et qui a le droit de les appeler
+│   │   └── users.routes.ts
+│   ├── middlewares/        ce qui passe avant ou après chaque requête
+│   │   ├── logger.ts       une ligne de log par requête (200, 201, 400, 403…)
+│   │   ├── auth.ts         requireAuth (connecté ?) et requireRole (bon rôle ?)
+│   │   └── errorHandler.ts HttpError, et toute erreur → { "error": "message" }
+│   ├── controllers/        vérifie les données, appelle le model, renvoie la réponse
+│   │   └── users.controller.ts
+│   └── models/             les requêtes SQL
+│       ├── db.ts           connexion à PostgreSQL, partagée par tous les models
+│       └── users.model.ts
+└── tests/                  tests Vitest + supertest
+    ├── helpers.ts          faux utilisateurs et création de tokens pour les tests
+    ├── users.routes.test.ts
+    └── logger.test.ts
 ```
 
+### Le rôle de chaque dossier
+
+| Dossier | Rôle | Exemple |
+|---------|------|---------|
+| `routes/` | Associe une URL à un controller, avec les middlewares de droits | `router.post('/', requireRole('admin'), usersController.create)` |
+| `middlewares/` | Code commun à toutes les requêtes : logs, connexion, rôle, erreurs | `requireAuth` renvoie 401 si le token est absent |
+| `controllers/` | Vérifie les données reçues, applique les règles, appelle le model, choisit le code HTTP | `create` vérifie l'email, hashe le mot de passe, renvoie 201 |
+| `models/` | Parle à la base de données, uniquement en SQL | `findById(id)` fait `SELECT ... FROM users WHERE id = $1` |
+| `tests/` | Teste chaque route avec un rôle autorisé et un rôle interdit, base simulée | `doit renvoyer 403 pour un student` |
+
+### Le chemin d'une requête
+
+```
+POST /api/users
+  → middlewares/logger.ts         démarre le chrono
+  → routes/users.routes.ts        trouve la route
+  → middlewares/auth.ts           requireAuth (401 ?) puis requireRole (403 ?)
+  → controllers/users.controller.ts  vérifie les données (400 ?), appelle le model
+  → models/users.model.ts         INSERT INTO users …
+  ← controller                    répond 201 + l'utilisateur en JSON
+  ← middlewares/logger.ts         écrit : INFO POST /api/users 201 12ms user=1(admin)
+```
+
+En cas d'erreur, le code fait `throw new HttpError(code, message)` et `middlewares/errorHandler.ts`
+renvoie `{ "error": message }`.
+
+### Ajouter une nouvelle ressource (ex. `classes`)
+
+1. `src/models/classes.model.ts` : les requêtes SQL.
+2. `src/controllers/classes.controller.ts` : une fonction par route.
+3. `src/routes/classes.routes.ts` : les URL, avec `requireAuth` et `requireRole`.
+4. Dans `src/app.ts` : `app.use('/api/classes', classesRoutes)`.
+5. `tests/classes.routes.test.ts` : les tests.
+6. Reporter les routes dans [api.md](api.md).
+
 ## Règles
-- La logique métier va dans les services, pas dans les routes.
+- La logique métier va dans les controllers, pas dans les routes ; le SQL va dans les models.
+- Une erreur se signale avec `throw new HttpError(code, message)` (importé de `middlewares/errorHandler.ts`).
+  Express 5 transmet aussi les erreurs des fonctions `async`, sans `try/catch`.
+- L'utilisateur connecté est dans `res.locals.user` (rempli par `requireAuth`).
+- Les requêtes SQL utilisent toujours des paramètres (`$1`, `$2`…), jamais de concaténation de valeurs.
+- Les models ne sélectionnent jamais `password_hash` dans les colonnes renvoyées.
+- Chaque requête est loguée par `middlewares/logger.ts` (voir [api.md](api.md#logs)).
 - _à compléter_
 
 ## Voir aussi

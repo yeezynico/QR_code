@@ -6,7 +6,7 @@ La procédure pour écrire un test est dans le skill [../skills/tests-unitaires/
 
 ## 1. Toute fonctionnalité a ses tests
 
-- Tout nouveau code (route API, service, composant React) arrive **avec** ses tests unitaires.
+- Tout nouveau code (route API, controller, model, composant React) arrive **avec** ses tests unitaires.
 - Les tests couvrent le cas nominal, les cas limites et les cas d'erreur.
 
 ## 2. Tester les droits par rôle

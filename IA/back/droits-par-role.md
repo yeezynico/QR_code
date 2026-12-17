@@ -23,7 +23,8 @@ Légende : ✅ autorisé · ❌ interdit · **à décider** : pas encore tranch�
 | Se connecter | ✅ | ✅ | ✅ |
 | Créer, modifier, supprimer un utilisateur | ✅ | ❌ | ❌ |
 | Voir la liste des utilisateurs | ✅ (tous) | ✅ (les étudiants de sa classe, pour savoir qui est absent) | ❌ |
-| Créer ou supprimer un autre admin | **à décider** | ❌ | ❌ |
+| Supprimer un compte, quel que soit son rôle (admin compris) | ✅ | ❌ | ❌ |
+| Créer un autre admin, ou passer un utilisateur en admin | **à décider** (403 en attendant) | ❌ | ❌ |
 | Modifier son propre profil ou mot de passe | **à décider** | **à décider** | **à décider** |
 
 ### Classes (`classes`)
@@ -69,7 +70,8 @@ Ces vérifications découlent du tableau ci-dessus :
 
 ## Questions ouvertes
 
-- [ ] Un admin peut-il créer ou supprimer un autre admin ? Comment empêcher la suppression du dernier admin ?
+- [ ] Un admin peut-il créer un autre admin ? (Supprimer : **oui**, n'importe quel compte, décidé le 2026-12-17.)
+- [ ] Comment empêcher la suppression du dernier admin ? (Aujourd'hui, rien ne l'empêche.)
 - [ ] Un seul niveau d'admin, ou un `super_admin` au-dessus d'un `admin` aux droits limités ?
 - [ ] L'admin peut-il créer, modifier ou supprimer des sessions ?
 - [ ] Qui peut corriger une présence : l'admin, l'intervenant, les deux ?

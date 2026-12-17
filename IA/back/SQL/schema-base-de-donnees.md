@@ -21,6 +21,8 @@ Les salles ne sont pas gérées par l'application.
 - Un **intervenant** donne plusieurs cours, toujours à **une seule classe**.
 - Un étudiant ne peut signer **qu'une seule fois** par session.
 - Le mot de passe n'est **jamais** stocké en clair : uniquement son hash.
+- Supprimer un utilisateur supprime **en cascade** ses sessions (teacher) et ses présences (student).
+  Supprimer une session supprime ses présences et ses QR codes (`ON DELETE CASCADE`).
 
 ## Diagramme
 
