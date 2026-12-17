@@ -17,27 +17,54 @@ Il n'y a pas de dossier `services` (décidé le 2026-12-17).
 ```
 server/
 ├── Dockerfile              construction du conteneur du back
-├── db/init.sql             création des tables PostgreSQL
+├── db/init.sql             création des tables PostgreSQL (rejoué à chaque démarrage, IF NOT EXISTS)
+├── db/seed.ts              comptes de test pour le local (npm run seed)
 ├── src/
-│   ├── index.ts            lance le serveur (app.listen)
+│   ├── index.ts            crée les tables manquantes, puis lance le serveur HTTP (API + Socket.io)
 │   ├── app.ts              crée l'application Express et branche les middlewares et les routes
+│   ├── socket.ts           Socket.io : connexion avec token, session:join / leave, emitToSession
+│   ├── mail.ts             envoi d'emails avec Mailtrap (sendMail)
 │   ├── routes/             les URL de l'API et qui a le droit de les appeler
-│   │   ├── auth.routes.ts  POST /api/auth/login
-│   │   └── users.routes.ts
+│   │   ├── auth.routes.ts  login, logout, me, forgot-password, reset-password
+│   │   ├── users.routes.ts
+│   │   ├── classes.routes.ts
+│   │   ├── sessions.routes.ts      sessions, + /:id/qr-code et /:id/attendances
+│   │   └── attendances.routes.ts   POST /api/attendances (signer)
 │   ├── middlewares/        ce qui passe avant ou après chaque requête
 │   │   ├── logger.ts       une ligne de log par requête (200, 201, 400, 403…)
-│   │   ├── auth.ts         requireAuth (connecté ?) et requireRole (bon rôle ?)
-│   │   └── errorHandler.ts HttpError, et toute erreur → { "error": "message" }
+│   │   ├── auth.ts         requireAuth (connecté ?), authenticate (token → utilisateur), requireRole (bon rôle ?)
+│   │   ├── cors.ts         CORS de l'API et de Socket.io (CORS_ORIGIN)
+│   │   └── errorHandler.ts HttpError, getId, getBody, et toute erreur → { "error": "message" }
 │   ├── controllers/        vérifie les données, appelle le model, renvoie la réponse
-│   │   ├── auth.controller.ts  login : vérifie le mot de passe, crée le token JWT
-│   │   └── users.controller.ts
+│   │   ├── auth.controller.ts  login (vérifie le mot de passe, crée le token JWT), logout, me, forgotPassword, resetPassword
+│   │   ├── users.controller.ts
+│   │   ├── classes.controller.ts
+│   │   ├── sessions.controller.ts     + getSessionFor (404 / 403 si pas la session du teacher)
+│   │   ├── qr-codes.controller.ts
+│   │   ├── attendances.controller.ts  + envoie attendance:signed en direct
+│   │   └── realtime.controller.ts     qui peut suivre une session en direct (Socket.io)
 │   └── models/             les requêtes SQL
 │       ├── db.ts           connexion à PostgreSQL, partagée par tous les models
-│       └── users.model.ts
+│       ├── schema.ts       createMissingTables : joue db/init.sql au démarrage
+│       ├── users.model.ts
+│       ├── classes.model.ts
+│       ├── sessions.model.ts
+│       ├── qr-codes.model.ts
+│       ├── attendances.model.ts
+│       └── password-resets.model.ts  jetons « mot de passe oublié »
 └── tests/                  tests Vitest + supertest
     ├── helpers.ts          faux utilisateurs et création de tokens pour les tests
     ├── auth.routes.test.ts
     ├── users.routes.test.ts
+    ├── classes.routes.test.ts
+    ├── sessions.routes.test.ts
+    ├── qr-codes.routes.test.ts
+    ├── attendances.routes.test.ts
+    ├── cors.test.ts
+    ├── socket.test.ts      vrai serveur sur un port libre + socket.io-client
+    ├── schema.test.ts      init.sql rejouable sans risque (IF NOT EXISTS, pas de DROP)
+    ├── password-reset.test.ts
+    ├── mail.test.ts
     └── logger.test.ts
 ```
 

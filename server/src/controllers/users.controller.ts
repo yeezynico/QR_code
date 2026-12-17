@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import * as usersModel from '../models/users.model.js';
-import { HttpError } from '../middlewares/errorHandler.js';
+import { HttpError, getBody, getId } from '../middlewares/errorHandler.js';
 
 // Routes /api/users : vérifie les données, appelle le model, renvoie la réponse.
 // Droits : IA/back/droits-par-role.md
@@ -27,7 +27,7 @@ export async function getOne(req: Request, res: Response) {
 
 // POST /api/users
 export async function create(req: Request, res: Response) {
-  const body = getBody(req);
+  const body = getBody(req, FIELDS);
   if (body.role === 'admin') {
     throw new HttpError(403, "La création d'un compte admin n'est pas encore autorisée");
   }
@@ -44,7 +44,7 @@ export async function create(req: Request, res: Response) {
 // PATCH /api/users/:id : seuls les champs envoyés changent
 export async function update(req: Request, res: Response) {
   const id = getId(req);
-  const body = getBody(req);
+  const body = getBody(req, FIELDS);
   if (Object.keys(body).length === 0) throw new HttpError(400, 'Aucun champ à modifier');
 
   const existing = await usersModel.findById(id);
@@ -77,21 +77,18 @@ export async function remove(req: Request, res: Response) {
 
 // ---------- Vérifications ----------
 
-function getId(req: Request) {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) throw new HttpError(400, "L'id doit être un entier positif");
-  return id;
-}
-
 const FIELDS = ['last_name', 'first_name', 'email', 'password', 'role', 'class_id'];
 
-// Le corps de la requête, en refusant les champs inconnus (ex. password_hash)
-function getBody(req: Request) {
-  const body = req.body ?? {};
-  for (const key of Object.keys(body)) {
-    if (!FIELDS.includes(key)) throw new HttpError(400, `Champ non autorisé : ${key}`);
+// Règles du mot de passe : 8 caractères minimum, 72 octets maximum.
+// Aussi utilisé par POST /api/auth/reset-password (auth.controller.ts).
+export function checkPassword(password: unknown): asserts password is string {
+  if (typeof password !== 'string' || password.length < 8) {
+    throw new HttpError(400, 'Le mot de passe doit contenir au moins 8 caractères');
   }
-  return body;
+  // bcrypt ignore ce qui dépasse 72 octets
+  if (Buffer.byteLength(password) > 72) {
+    throw new HttpError(400, 'Le mot de passe ne doit pas dépasser 72 octets');
+  }
 }
 
 // Vérifie chaque champ et renvoie l'utilisateur nettoyé (sans le mot de passe)
@@ -111,15 +108,7 @@ function checkUser(data: any, passwordRequired: boolean) {
     throw new HttpError(400, 'email invalide');
   }
 
-  if (data.password !== undefined) {
-    if (typeof data.password !== 'string' || data.password.length < 8) {
-      throw new HttpError(400, 'Le mot de passe doit contenir au moins 8 caractères');
-    }
-    // bcrypt ignore ce qui dépasse 72 octets
-    if (Buffer.byteLength(data.password) > 72) {
-      throw new HttpError(400, 'Le mot de passe ne doit pas dépasser 72 octets');
-    }
-  }
+  if (data.password !== undefined) checkPassword(data.password);
 
   if (!['admin', 'teacher', 'student'].includes(data.role)) {
     throw new HttpError(400, 'role doit valoir admin, teacher ou student');

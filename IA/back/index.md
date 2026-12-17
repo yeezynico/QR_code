@@ -48,6 +48,7 @@ Le back est hébergé sur **Render**, la base PostgreSQL sur **Supabase** ([../h
 | Le temps réel (Socket.io)                          | [temps-reel.md](temps-reel.md)                           |
 | L'envoi d'emails (Mailtrap, mot de passe oublié)   | [emails.md](emails.md)                                   |
 | Docker : où il est, à quoi il sert                 | [docker.md](docker.md)                                   |
+| Les comptes de test (seed : admin@test.fr / test@test.fr, mot de passe 12345678) | [docker.md](docker.md#comptes-de-test-seed) |
 | L'hébergement (Render, Supabase, Vercel)           | [../hebergement.md](../hebergement.md)                   |
 | Écrire un test unitaire du back                    | [../skills/tests-unitaires/SKILL.md](../skills/tests-unitaires/SKILL.md), puis [../test/tests-unitaires.md](../test/tests-unitaires.md) |
 | Les règles générales du projet                     | [../rules/regles-generales.md](../rules/regles-generales.md) |

@@ -33,7 +33,8 @@ Navigateur ──▶ Vercel (React) ──fetch / Socket.io──▶ Render (Exp
 ## Conséquences pour le code
 
 - **Domaines différents** : le front (Vercel) et le back (Render) n'ont pas la même adresse.
-  Le back doit autoriser l'adresse du front dans sa configuration **CORS** (API et Socket.io).
+  Le back doit autoriser l'adresse du front dans sa configuration **CORS** (API et Socket.io) :
+  variable `CORS_ORIGIN` du back = l'URL Vercel (voir [back/api.md](back/api.md#cors)).
 - **Adresse de l'API** : le front ne l'écrit pas en dur. Elle vient d'une variable d'environnement.
 - **Secrets** : l'URL et le mot de passe de la base Supabase, les identifiants Mailtrap et la clé secrète
   de connexion sont des variables d'environnement, configurées dans Render et Vercel,
@@ -46,7 +47,8 @@ L'usage de Docker pour le déploiement sur Render est _à décider_.
 
 ## Questions ouvertes
 
-- [ ] Liste des variables d'environnement (noms) pour le front et le back.
+- [ ] Liste des variables d'environnement (noms) pour le front et le back. Back, déjà connues : `DATABASE_URL`,
+  `JWT_SECRET`, `CORS_ORIGIN`, `FRONT_URL`, `MAILTRAP_API_KEY`, `MAILTRAP_USE_SANDBOX` (`false` en ligne), `MAIL_FROM`.
 - [ ] Offres gratuites ou payantes ? Attention : sur l'offre gratuite de Render, le serveur se met en veille
   quand il n'est pas utilisé, et le premier appel est lent.
 - [ ] Supabase : seulement la base PostgreSQL, ou aussi d'autres services (authentification, stockage) ?
