@@ -56,12 +56,31 @@ Le navigateur bloque un appel vers un autre domaine si le back ne l'autorise pas
 | POST | `/api/auth/forgot-password` | Demander un email pour réinitialiser son mot de passe ([emails.md](emails.md)) | tous (non connecté) |
 | POST | `/api/auth/reset-password` | Choisir un nouveau mot de passe avec le jeton reçu par email | tous (non connecté) |
 
-> **Statut : codé** pour `login`, `logout` et `me`. `forgot-password` et `reset-password` ne sont **pas encore codées** :
-> il manque la table des jetons de réinitialisation et l'envoi d'emails ([emails.md](emails.md)).
+> **Statut : codé** (`login`, `logout`, `me`, `forgot-password`, `reset-password`).
 
 - `POST /api/auth/logout` → 204. Avec un token JWT, le serveur ne garde rien : se déconnecter, c'est
   **supprimer le token côté front**. La route confirme la déconnexion et la logue. 401 sans token.
 - `GET /api/auth/me` → 200 avec l'utilisateur connecté (sans `password_hash`). 401 sans token.
+
+### Détail : mot de passe oublié
+
+Déroulé complet et variables Mailtrap : [emails.md](emails.md).
+
+`POST /api/auth/forgot-password` : `{ "email": "lea.dupont@mail.fr" }` →
+**toujours** 200 `{ "message": "Si un compte existe avec cet email, un lien de réinitialisation vient d’être envoyé." }`,
+que le compte existe ou non. 400 si `email` manque ou n'est pas un texte, ou pour un champ inconnu.
+
+`POST /api/auth/reset-password` : `{ "token": "<jeton du lien>", "password": "nouveaumotdepasse" }`
+
+| Code | Cas |
+|------|-----|
+| 200 | Mot de passe changé : `{ "message": "Mot de passe modifié : vous pouvez vous connecter." }` |
+| 400 | `token` manquant ; mot de passe trop court (< 8) ou trop long (> 72 octets) ; champ inconnu ; `Lien de réinitialisation invalide ou expiré` (inconnu, expiré ou déjà utilisé) |
+| 500 | Erreur du serveur |
+
+- Le lien est valable **30 minutes** et ne sert **qu'une fois**. Après un changement, tous les autres liens de
+  l'utilisateur sont invalidés.
+- Ni le jeton ni le mot de passe ne sont écrits dans les logs.
 
 Méthode d'authentification : **token JWT** (décidé le 2026-12-17).
 

@@ -79,6 +79,18 @@ export async function remove(req: Request, res: Response) {
 
 const FIELDS = ['last_name', 'first_name', 'email', 'password', 'role', 'class_id'];
 
+// Règles du mot de passe : 8 caractères minimum, 72 octets maximum.
+// Aussi utilisé par POST /api/auth/reset-password (auth.controller.ts).
+export function checkPassword(password: unknown): asserts password is string {
+  if (typeof password !== 'string' || password.length < 8) {
+    throw new HttpError(400, 'Le mot de passe doit contenir au moins 8 caractères');
+  }
+  // bcrypt ignore ce qui dépasse 72 octets
+  if (Buffer.byteLength(password) > 72) {
+    throw new HttpError(400, 'Le mot de passe ne doit pas dépasser 72 octets');
+  }
+}
+
 // Vérifie chaque champ et renvoie l'utilisateur nettoyé (sans le mot de passe)
 function checkUser(data: any, passwordRequired: boolean) {
   const required = passwordRequired ? ['last_name', 'first_name', 'email', 'password', 'role'] : ['last_name', 'first_name', 'email', 'role'];
@@ -96,15 +108,7 @@ function checkUser(data: any, passwordRequired: boolean) {
     throw new HttpError(400, 'email invalide');
   }
 
-  if (data.password !== undefined) {
-    if (typeof data.password !== 'string' || data.password.length < 8) {
-      throw new HttpError(400, 'Le mot de passe doit contenir au moins 8 caractères');
-    }
-    // bcrypt ignore ce qui dépasse 72 octets
-    if (Buffer.byteLength(data.password) > 72) {
-      throw new HttpError(400, 'Le mot de passe ne doit pas dépasser 72 octets');
-    }
-  }
+  if (data.password !== undefined) checkPassword(data.password);
 
   if (!['admin', 'teacher', 'student'].includes(data.role)) {
     throw new HttpError(400, 'role doit valoir admin, teacher ou student');

@@ -2,7 +2,8 @@
 
 > Modèle de données de l'application d'émargement.
 > Les explications sont en français, **tous les noms (tables, champs, valeurs) sont en anglais**.
-> Script de création : [`server/db/init.sql`](../../../server/db/init.sql) (voir [../docker.md](../docker.md)).
+> Script de création : [`server/db/init.sql`](../../../server/db/init.sql), rejoué par le back à chaque démarrage
+> pour créer les tables manquantes (voir [../docker.md](../docker.md#création-des-tables)).
 
 ## Vocabulaire
 
@@ -34,6 +35,7 @@ erDiagram
     sessions ||--o{ attendances : "contient"
     users ||--o{ attendances : "signe (student)"
     sessions ||--o{ qr_codes : "affiche"
+    users ||--o{ password_reset_tokens : "demande"
 
     users {
         integer id PK
@@ -69,6 +71,14 @@ erDiagram
         text token UK
         datetime created_at
         datetime expires_at
+    }
+    password_reset_tokens {
+        integer id PK
+        integer user_id FK
+        text token_hash UK
+        datetime created_at
+        datetime expires_at
+        datetime used_at
     }
 ```
 
@@ -130,6 +140,19 @@ Contrainte : `(session_id, student_id)` **unique**, pour qu'un étudiant ne puis
 
 Un QR code est valable **5 minutes**.
 
+### `password_reset_tokens` : liens « mot de passe oublié »
+
+| Champ | Type | Remarque |
+|-------|------|----------|
+| id | integer | clé primaire |
+| user_id | integer → `users.id` | supprimé en cascade avec l'utilisateur |
+| token_hash | text | **hash SHA-256** du jeton envoyé par email (jamais le jeton en clair), unique |
+| created_at | datetime | date de la demande |
+| expires_at | datetime | `created_at` + **30 minutes** |
+| used_at | datetime | vide tant que le lien n'a pas servi |
+
+Un lien ne sert qu'une fois. Voir [../emails.md](../emails.md).
+
 ## Qui fait quoi
 
 Résumé ci-dessous. Le détail complet des droits (autorisé, interdit, à décider) est dans
@@ -144,6 +167,6 @@ Résumé ci-dessous. Le détail complet des droits (autorisé, interdit, à déc
 ## Questions ouvertes
 
 - [x] Choix de la base de données : **PostgreSQL**, hébergée sur **Supabase** (voir [../../hebergement.md](../../hebergement.md))
-- [ ] Où stocker les jetons de « mot de passe oublié » ? (voir [../emails.md](../emails.md))
+- [x] Où stocker les jetons de « mot de passe oublié » : table `password_reset_tokens` (décidé le 2026-12-17).
 - [x] Durée du QR code : **5 minutes** (table `qr_codes`).
 - [x] La signature : simple bouton « présent », pas de colonne `signature`.
