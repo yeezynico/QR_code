@@ -111,6 +111,8 @@ Codes de réponse :
 
 ## Classes (`classes`)
 
+> **Statut : codé** (`server/src/routes/classes.routes.ts`).
+
 | Méthode | Route | À quoi elle sert | Rôles |
 |---------|-------|------------------|-------|
 | GET | `/api/classes` | Lister les classes | `admin` |
@@ -118,6 +120,19 @@ Codes de réponse :
 | POST | `/api/classes` | Créer une classe | `admin` |
 | PATCH | `/api/classes/:id` | Modifier une classe | `admin` |
 | DELETE | `/api/classes/:id` | Supprimer une classe | `admin` |
+
+Corps de POST et PATCH : `{ "name": "B3 Dev" }`.
+
+| Route | Succès | Erreurs possibles |
+|-------|--------|-------------------|
+| `GET /api/classes` | 200 | 401, 403 |
+| `GET /api/classes/:id` | 200 | 400, 401, 403 (pas sa classe), 404 |
+| `POST /api/classes` | 201 | 400 (nom vide, champ inconnu), 401, 403, 409 (nom déjà pris) |
+| `PATCH /api/classes/:id` | 200 | 400, 401, 403, 404, 409 (nom déjà pris) |
+| `DELETE /api/classes/:id` | 204 | 400, 401, 403, 404, 409 (la classe contient encore des utilisateurs ou des sessions) |
+
+Une classe qui contient encore des utilisateurs ou des sessions n'est **pas** supprimée (409) :
+il faut d'abord les déplacer ou les supprimer. Rien n'est supprimé en cascade.
 
 ## Sessions (`sessions`)
 
