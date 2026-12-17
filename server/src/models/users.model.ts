@@ -44,6 +44,17 @@ export async function findByEmailWithPassword(email: string): Promise<(User & { 
   return result.rows[0] ?? null;
 }
 
+export async function findByEmail(email: string): Promise<User | null> {
+  const result = await pool.query(`SELECT ${COLUMNS} FROM users WHERE email = $1`, [email]);
+  return result.rows[0] ?? null;
+}
+
+// Pour « mot de passe oublié » : change seulement le mot de passe
+export async function updatePassword(id: number, passwordHash: string): Promise<boolean> {
+  const result = await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, id]);
+  return result.rowCount === 1;
+}
+
 export async function create(user: UserToSave): Promise<User> {
   const result = await pool.query(
     `INSERT INTO users (last_name, first_name, email, role, class_id, password_hash)

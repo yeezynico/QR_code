@@ -47,7 +47,8 @@ L'usage de Docker pour le déploiement sur Render est _à décider_.
 
 ## Questions ouvertes
 
-- [ ] Liste des variables d'environnement (noms) pour le front et le back.
+- [ ] Liste des variables d'environnement (noms) pour le front et le back. Back, déjà connues : `DATABASE_URL`,
+  `JWT_SECRET`, `CORS_ORIGIN`, `FRONT_URL`, `MAILTRAP_API_KEY`, `MAILTRAP_USE_SANDBOX` (`false` en ligne), `MAIL_FROM`.
 - [ ] Offres gratuites ou payantes ? Attention : sur l'offre gratuite de Render, le serveur se met en veille
   quand il n'est pas utilisé, et le premier appel est lent.
 - [ ] Supabase : seulement la base PostgreSQL, ou aussi d'autres services (authentification, stockage) ?
