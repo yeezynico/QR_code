@@ -18,6 +18,7 @@ Il n'y a pas de dossier `services` (décidé le 2026-12-17).
 server/
 ├── Dockerfile              construction du conteneur du back
 ├── db/init.sql             création des tables PostgreSQL
+├── db/seed.ts              comptes de test pour le local (npm run seed)
 ├── src/
 │   ├── index.ts            lance le serveur (app.listen)
 │   ├── app.ts              crée l'application Express et branche les middlewares et les routes
