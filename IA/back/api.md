@@ -97,6 +97,7 @@ Le front garde le `token` et l'envoie ensuite dans `Authorization: Bearer <token
 | PATCH | `/api/users/:id` | Modifier un utilisateur, ou l'affecter à une classe (`class_id`) | `admin` |
 | DELETE | `/api/users/:id` | Supprimer un utilisateur | `admin` |
 | PATCH | `/api/users/me` | Modifier son propre profil ou mot de passe | **à décider** |
+| GET | `/api/users/me/attendances` | Voir son historique de présences (voir [Présences](#présences-attendances)) | `student` |
 
 - **Supprimer** un compte : un admin peut supprimer n'importe quel compte, quel que soit son rôle
   (admin compris). Ses sessions et présences sont supprimées **en cascade** (voir `server/db/init.sql`).
@@ -143,23 +144,64 @@ il faut d'abord les déplacer ou les supprimer. Rien n'est supprimé en cascade.
 
 ## Sessions (`sessions`)
 
+> **Statut : codé** (`server/src/routes/sessions.routes.ts`, `server/src/controllers/sessions.controller.ts`).
+
 | Méthode | Route | À quoi elle sert | Rôles |
 |---------|-------|------------------|-------|
-| GET | `/api/sessions` | Lister les sessions | `admin` (toutes), `teacher` (les siennes), `student` **à décider** |
+| GET | `/api/sessions` | Lister les sessions | `admin` (toutes), `teacher` (les siennes), `student` (celles de sa classe) |
 | GET | `/api/sessions/:id` | Voir une session | `admin`, `teacher` (les siennes) |
-| POST | `/api/sessions` | Créer une session | `teacher` (pour sa classe), `admin` **à décider** |
-| PATCH | `/api/sessions/:id` | Modifier une session | `teacher` (les siennes), `admin` **à décider** |
-| DELETE | `/api/sessions/:id` | Supprimer une session | `teacher` (les siennes), `admin` **à décider** |
+| POST | `/api/sessions` | Créer une session | `teacher` (pour sa classe) |
+| PATCH | `/api/sessions/:id` | Modifier une session | `teacher` (les siennes) |
+| DELETE | `/api/sessions/:id` | Supprimer une session | `teacher` (les siennes) |
+
+- L'admin **ne crée, ne modifie et ne supprime jamais** une session (décidé le 2026-12-17) : 403.
+- Champs acceptés en POST et PATCH : `subject`, `start_at`, `end_at` (dates ISO, ex. `"2026-12-16T09:00:00Z"`).
+  `teacher_id` et `class_id` viennent de l'intervenant connecté : les envoyer → 400.
+- `end_at` doit être après `start_at`. En PATCH, seuls les champs envoyés changent.
+- Supprimer une session supprime ses présences et ses QR codes (cascade).
+
+Exemple de requête `POST /api/sessions` :
+
+```json
+{ "subject": "React", "start_at": "2026-12-16T09:00:00Z", "end_at": "2026-12-16T12:00:00Z" }
+```
+
+| Route | Succès | Erreurs possibles |
+|-------|--------|-------------------|
+| `GET /api/sessions` | 200 (liste) | 401, 500 |
+| `GET /api/sessions/:id` | 200 (session) | 400 (id invalide), 401, 403 (student, ou session d'un autre intervenant), 404, 500 |
+| `POST /api/sessions` | 201 (session créée) | 400 (champ manquant, invalide ou non autorisé), 401, 403 (admin, student), 500 |
+| `PATCH /api/sessions/:id` | 200 (session modifiée) | 400, 401, 403 (admin, student, ou session d'un autre intervenant), 404, 500 |
+| `DELETE /api/sessions/:id` | 204 (pas de contenu) | 400, 401, 403 (admin, student, ou session d'un autre intervenant), 404, 500 |
 
 ## QR code (`qr_codes`)
 
 | Méthode | Route | À quoi elle sert | Rôles |
 |---------|-------|------------------|-------|
-| GET | `/api/sessions/:id/qr-code` | Récupérer le code à afficher en QR code pendant la session | `teacher` (ses sessions) |
+| GET | `/api/sessions/:id/qr-code` | Lancer le QR code de la session et récupérer le code à afficher | `teacher` (ses sessions) |
 
-Le front transforme le `token` reçu en image de QR code. Si le QR code change toutes les X secondes,
-le front rappelle cette route régulièrement (voir les questions ouvertes du
-[schéma](SQL/schema-base-de-donnees.md)).
+> **Statut : codé** (`server/src/controllers/qr-codes.controller.ts`).
+
+Réponse 200 :
+
+```json
+{ "session_id": 45, "token": "Vx3k...", "expires_at": "2026-12-16T09:05:00.000Z" }
+```
+
+- Le QR code est valable **5 minutes**. Tant qu'il est valide, la route renvoie le même ; ensuite elle en crée
+  un nouveau. Le front rappelle donc la route avant `expires_at` pour afficher le code suivant.
+- Le `token` est une valeur aléatoire de 32 octets (`crypto.randomBytes`), en base64url.
+- **Lancer le QR code met chaque étudiant de la classe en « pas signé »** (`status = 'absent'`, `signed_at` vide).
+  Les étudiants qui ont déjà une ligne ne sont pas touchés.
+- Le front transforme le `token` reçu en image de QR code.
+
+| Code | Cas |
+|------|-----|
+| 200 | QR code valide : `{ session_id, token, expires_at }` |
+| 400 | id invalide |
+| 401 | Non connecté |
+| 403 | Admin, student, ou session d'un autre intervenant |
+| 404 | Session introuvable |
 
 ## Présences (`attendances`)
 
@@ -167,9 +209,21 @@ le front rappelle cette route régulièrement (voir les questions ouvertes du
 |---------|-------|------------------|-------|
 | POST | `/api/attendances` | Signer sa présence après avoir scanné le QR code | `student` |
 | GET | `/api/sessions/:id/attendances` | Voir la feuille d'émargement d'une session | `admin`, `teacher` (ses sessions) |
-| GET | `/api/users/me/attendances` | Voir son historique de présences | `student` |
+| GET | `/api/users/me/attendances` | Voir son historique de présences (signé ou pas signé) | `student` (les siennes uniquement) |
 | PATCH | `/api/attendances/:id` | Corriger une présence (oubli, absence justifiée) | **à décider** |
 | GET | `/api/sessions/:id/attendances/export` | Exporter la feuille d'émargement (PDF, CSV) | **à décider** |
+
+> **Statut : codé** (`server/src/routes/attendances.routes.ts`, `server/src/controllers/attendances.controller.ts`),
+> sauf `PATCH /api/attendances/:id` et l'export (à décider).
+
+Statut d'une présence (décidé le 2026-12-17) : **« pas signé » par défaut**. Il est créé quand l'intervenant lance
+le QR code, et stocké en base avec `status = 'absent'` et `signed_at` vide. Quand l'étudiant signe, sa ligne passe
+à `status = 'present'` avec l'heure de signature.
+
+- **Feuille d'émargement** : visible seulement par l'admin (toutes les sessions) et l'intervenant (ses sessions).
+  Chaque ligne contient la présence et le nom de l'étudiant (`last_name`, `first_name`).
+- **Historique** : un étudiant ne voit que **ses propres** présences, avec la session (`subject`, `start_at`, `end_at`).
+  Il ne voit jamais si un autre étudiant a signé.
 
 ### Détail : signer sa présence
 
@@ -202,8 +256,11 @@ Réponses :
 | 404 | QR code inconnu ou expiré |
 | 409 | L'étudiant a déjà signé |
 
+Si l'étudiant n'a pas encore de ligne (ajouté à la classe après le lancement du QR code), elle est créée
+directement en `present`.
+
 Signer en dehors de l'horaire de la session : **à décider**
-(voir [droits-par-role.md](droits-par-role.md)).
+(voir [droits-par-role.md](droits-par-role.md)). Aujourd'hui, seule l'expiration du QR code (5 minutes) est vérifiée.
 
 ## Format des erreurs
 

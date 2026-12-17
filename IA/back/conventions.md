@@ -25,7 +25,9 @@ server/
 │   ├── routes/             les URL de l'API et qui a le droit de les appeler
 │   │   ├── auth.routes.ts  login, logout, me
 │   │   ├── users.routes.ts
-│   │   └── classes.routes.ts
+│   │   ├── classes.routes.ts
+│   │   ├── sessions.routes.ts      sessions, + /:id/qr-code et /:id/attendances
+│   │   └── attendances.routes.ts   POST /api/attendances (signer)
 │   ├── middlewares/        ce qui passe avant ou après chaque requête
 │   │   ├── logger.ts       une ligne de log par requête (200, 201, 400, 403…)
 │   │   ├── auth.ts         requireAuth (connecté ?) et requireRole (bon rôle ?)
@@ -33,16 +35,25 @@ server/
 │   ├── controllers/        vérifie les données, appelle le model, renvoie la réponse
 │   │   ├── auth.controller.ts  login (vérifie le mot de passe, crée le token JWT), logout, me
 │   │   ├── users.controller.ts
-│   │   └── classes.controller.ts
+│   │   ├── classes.controller.ts
+│   │   ├── sessions.controller.ts     + getSessionFor (404 / 403 si pas la session du teacher)
+│   │   ├── qr-codes.controller.ts
+│   │   └── attendances.controller.ts
 │   └── models/             les requêtes SQL
 │       ├── db.ts           connexion à PostgreSQL, partagée par tous les models
 │       ├── users.model.ts
-│       └── classes.model.ts
+│       ├── classes.model.ts
+│       ├── sessions.model.ts
+│       ├── qr-codes.model.ts
+│       └── attendances.model.ts
 └── tests/                  tests Vitest + supertest
     ├── helpers.ts          faux utilisateurs et création de tokens pour les tests
     ├── auth.routes.test.ts
     ├── users.routes.test.ts
     ├── classes.routes.test.ts
+    ├── sessions.routes.test.ts
+    ├── qr-codes.routes.test.ts
+    ├── attendances.routes.test.ts
     └── logger.test.ts
 ```
 
