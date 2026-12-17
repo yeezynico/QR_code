@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import { logger } from './middlewares/logger.js';
 import { errorHandler, notFound } from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
@@ -13,6 +14,22 @@ export const app = express();
 
 // Une ligne de log par requête (méthode, route, code HTTP, durée)
 app.use(logger);
+
+// CORS : seul le front a le droit d'appeler l'API depuis un navigateur.
+// CORS_ORIGIN = une ou plusieurs adresses séparées par des virgules (ex. l'URL Vercel en ligne).
+// Par défaut : le front Vite en local. Pas de cookies : le token passe dans l'en-tête Authorization.
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const allowed = (process.env.CORS_ORIGIN ?? 'http://localhost:5173').split(',').map((o) => o.trim());
+      // Pas d'en-tête Origin (curl, tests, même domaine) : rien à vérifier
+      callback(null, !origin || allowed.includes(origin));
+    },
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
+
 app.use(express.json());
 
 // Route de test : vérifie que le back répond.

@@ -22,6 +22,23 @@ const attendances = await response.json();
 Légende de la colonne « Rôles » : `admin`, `teacher`, `student`. **à décider** : pas encore tranché,
 ne pas implémenter.
 
+## CORS
+
+> **Statut : codé** (paquet `cors`, dans `server/src/app.ts`).
+
+Le navigateur bloque un appel vers un autre domaine si le back ne l'autorise pas. Seul le front est autorisé.
+
+| Variable d'environnement | Valeur | Par défaut |
+|--------------------------|--------|------------|
+| `CORS_ORIGIN` | Adresse(s) du front, séparées par des virgules (ex. `https://mon-front.vercel.app`) | `http://localhost:5173` (front Vite en local) |
+
+- En local, le front passe par le **proxy de Vite** (`fetch('/api/...')`) : le navigateur ne voit qu'un seul domaine.
+  Le CORS sert pour les appels directs vers `http://localhost:3000`, et en ligne (Vercel → Render).
+- Méthodes autorisées : `GET`, `POST`, `PATCH`, `DELETE`. En-têtes autorisés : `Content-Type`, `Authorization`.
+- Pas de cookies : le token JWT passe dans l'en-tête `Authorization`.
+- Une autre origine ne reçoit aucun en-tête `Access-Control-Allow-Origin` : le navigateur bloque la réponse.
+- Socket.io aura sa propre configuration CORS, avec la même variable ([temps-reel.md](temps-reel.md)).
+
 ## Santé du serveur
 
 | Méthode | Route | À quoi elle sert | Rôles |

@@ -58,7 +58,7 @@ JWT_SECRET=<longue chaîne aléatoire, ex. : openssl rand -hex 32>
 | Commande | Ce qu'elle fait |
 |----------|-----------------|
 | `docker compose up` | Lance tout le projet (ajouter `-d` pour libérer le terminal) |
-| `docker compose up --build` | Relance en reconstruisant les images (après un changement de `package.json` ou de `Dockerfile`) |
+| `docker compose up --build -V` | Relance en reconstruisant les images, **après un changement de `package.json`** (nouvelle dépendance) ou de `Dockerfile`. Le `-V` est obligatoire : sans lui, le conteneur garde ses anciens `node_modules` et plante (`Cannot find package`) |
 | `docker compose down` | Arrête et supprime les conteneurs (les données de la base sont gardées) |
 | `docker compose ps` | Liste les conteneurs et leur état |
 | `docker compose logs -f server` | Affiche les logs du back en direct |

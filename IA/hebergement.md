@@ -33,7 +33,8 @@ Navigateur ──▶ Vercel (React) ──fetch / Socket.io──▶ Render (Exp
 ## Conséquences pour le code
 
 - **Domaines différents** : le front (Vercel) et le back (Render) n'ont pas la même adresse.
-  Le back doit autoriser l'adresse du front dans sa configuration **CORS** (API et Socket.io).
+  Le back doit autoriser l'adresse du front dans sa configuration **CORS** (API et Socket.io) :
+  variable `CORS_ORIGIN` du back = l'URL Vercel (voir [back/api.md](back/api.md#cors)).
 - **Adresse de l'API** : le front ne l'écrit pas en dur. Elle vient d'une variable d'environnement.
 - **Secrets** : l'URL et le mot de passe de la base Supabase, les identifiants Mailtrap et la clé secrète
   de connexion sont des variables d'environnement, configurées dans Render et Vercel,
