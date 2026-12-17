@@ -42,9 +42,41 @@ Méthode d'authentification : **token JWT** (décidé le 2026-12-17).
 
 - Le front envoie le token dans l'en-tête `Authorization: Bearer <token>` à chaque appel.
 - Le token est signé en HS256 avec la variable d'environnement `JWT_SECRET` ; il contient l'id de
-  l'utilisateur dans `sub`. Il sera créé par `POST /api/auth/login` (pas encore codée).
+  l'utilisateur dans `sub`. Il est créé par `POST /api/auth/login` et valable **8 heures**.
 - Le middleware `requireAuth` (`server/src/middlewares/auth.ts`) vérifie le token puis relit l'utilisateur
   en base : un compte supprimé ou un rôle modifié est pris en compte tout de suite.
+
+### Détail : se connecter (`POST /api/auth/login`)
+
+> **Statut : codé** (`server/src/routes/auth.routes.ts`, `server/src/controllers/auth.controller.ts`).
+
+Requête :
+
+```json
+{ "email": "lea.dupont@mail.fr", "password": "motdepasse" }
+```
+
+Réponse 200 :
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": { "id": 12, "last_name": "Dupont", "first_name": "Léa", "email": "lea.dupont@mail.fr", "role": "student", "class_id": 3 }
+}
+```
+
+Le front garde le `token` et l'envoie ensuite dans `Authorization: Bearer <token>`.
+
+| Code | Cas |
+|------|-----|
+| 200 | Connexion réussie : `{ token, user }` |
+| 400 | `email` ou `password` manquant ou vide |
+| 401 | Email inconnu **ou** mauvais mot de passe : toujours le même message `Identifiant ou mot de passe incorrect`, pour ne pas dire lequel des deux est faux |
+| 500 | Erreur du serveur (ex. `JWT_SECRET` absent) |
+
+- L'email est comparé en minuscules et sans espaces autour.
+- `password_hash` n'est jamais renvoyé ; le mot de passe et le token ne sont jamais écrits dans les logs.
+- Pas de limite du nombre de tentatives (décidé le 2026-12-17).
 
 ## Utilisateurs (`users`)
 
