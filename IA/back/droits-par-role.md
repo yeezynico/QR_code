@@ -57,6 +57,7 @@ Légende : ✅ autorisé · ❌ interdit · **à décider** : pas encore tranch�
 |--------|-------|---------|---------|
 | Signer sa présence | ❌ | ❌ | ✅ (sessions de sa classe uniquement) |
 | Consulter les présences | ✅ (toutes) | ✅ (ses sessions) | ✅ (les siennes uniquement, jamais celles des autres étudiants) |
+| Voir les signatures arriver en direct (Socket.io) | ✅ (toutes les sessions) | ✅ (ses sessions) | ❌ |
 | Corriger une présence (oubli, absence justifiée) | **à décider** | **à décider** | ❌ |
 | Exporter les feuilles d'émargement (PDF, CSV) | **à décider** | **à décider** | ❌ |
 
