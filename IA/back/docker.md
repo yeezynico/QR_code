@@ -66,3 +66,15 @@ Le code de `client/` et de `server/` est relié aux conteneurs : une modificatio
 automatiquement, sans relancer Docker.
 
 La base utilise l'image `postgres:17-alpine`.
+
+## Création des tables
+
+Au **premier lancement** (base vide), le conteneur `db` exécute [`server/db/init.sql`](../../server/db/init.sql),
+qui crée les tables décrites dans [SQL/schema-base-de-donnees.md](SQL/schema-base-de-donnees.md).
+
+Le script n'est **pas** rejoué si la base contient déjà des données. Après une modification de `init.sql` :
+
+```
+docker compose down -v   # ⚠️ supprime toutes les données de la base locale
+docker compose up
+```

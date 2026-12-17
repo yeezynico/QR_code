@@ -2,6 +2,7 @@
 
 > Modèle de données de l'application d'émargement.
 > Les explications sont en français, **tous les noms (tables, champs, valeurs) sont en anglais**.
+> Script de création : [`server/db/init.sql`](../../../server/db/init.sql) (voir [../docker.md](../docker.md)).
 
 ## Vocabulaire
 
@@ -59,11 +60,12 @@ erDiagram
         integer student_id FK
         text status "present | absent | late"
         datetime signed_at
-        text signature "à définir"
     }
     qr_codes {
+        integer id PK
         integer session_id FK
-        text token
+        text token UK
+        datetime created_at
         datetime expires_at
     }
 ```
@@ -80,14 +82,14 @@ erDiagram
 | email | text | lea.dupont@mail.fr | unique |
 | password_hash | text | `$2b$10$...` | jamais le mot de passe en clair |
 | role | `admin` / `teacher` / `student` | student | |
-| class_id | integer → `classes.id` | 3 | vide pour un admin |
+| class_id | integer → `classes.id` | 3 | vide pour un admin, obligatoire pour teacher et student |
 
 ### `classes` : groupes d'élèves
 
 | Champ | Type | Exemple | Remarque |
 |-------|------|---------|----------|
 | id | integer | 3 | clé primaire |
-| name | text | B3 Dev | |
+| name | text | B3 Dev | unique |
 
 ### `sessions` : un cours à une date précise
 
@@ -98,7 +100,7 @@ erDiagram
 | teacher_id | integer → `users.id` | M. Martin | utilisateur de rôle `teacher` |
 | class_id | integer → `classes.id` | B3 Dev | garde l'historique juste si un intervenant change de classe |
 | start_at | datetime | 2026-12-16 09:00 | |
-| end_at | datetime | 2026-12-16 12:00 | |
+| end_at | datetime | 2026-12-16 12:00 | après `start_at` |
 
 ### `attendances` : la feuille d'émargement
 
@@ -108,8 +110,9 @@ erDiagram
 | session_id | integer → `sessions.id` | 45 | |
 | student_id | integer → `users.id` | 12 | utilisateur de rôle `student` |
 | status | `present` / `absent` / `late` | present | |
-| signed_at | datetime | 2026-12-16 09:04 | |
-| signature | à définir | | voir « Questions ouvertes » |
+| signed_at | datetime | 2026-12-16 09:04 | vide si l'étudiant n'a pas signé |
+
+Pas de colonne `signature` : l'étudiant signe avec un simple bouton « présent ».
 
 Contrainte : `(session_id, student_id)` **unique**, pour qu'un étudiant ne puisse pas signer deux fois.
 
@@ -117,11 +120,13 @@ Contrainte : `(session_id, student_id)` **unique**, pour qu'un étudiant ne puis
 
 | Champ | Type | Remarque |
 |-------|------|----------|
+| id | integer | clé primaire |
 | session_id | integer → `sessions.id` | |
-| token | text | valeur aléatoire contenue dans le QR code |
-| expires_at | datetime | date d'expiration du code |
+| token | text | valeur aléatoire contenue dans le QR code, unique |
+| created_at | datetime | date de création du code |
+| expires_at | datetime | `created_at` + **5 minutes** |
 
-Cette table n'est utile que si le QR code change régulièrement (voir « Questions ouvertes »).
+Un QR code est valable **5 minutes**.
 
 ## Qui fait quoi
 
@@ -138,5 +143,5 @@ Résumé ci-dessous. Le détail complet des droits (autorisé, interdit, à déc
 
 - [x] Choix de la base de données : **PostgreSQL**, hébergée sur **Supabase** (voir [../../hebergement.md](../../hebergement.md))
 - [ ] Où stocker les jetons de « mot de passe oublié » ? (voir [../emails.md](../emails.md))
-- [ ] Le QR code change-t-il toutes les X secondes ? Si non, la table `qr_codes` peut être remplacée par un champ `token` dans `sessions`.
-- [ ] La signature : tracée au doigt (image à stocker) ou simple bouton « Je suis présent » ?
+- [x] Durée du QR code : **5 minutes** (table `qr_codes`).
+- [x] La signature : simple bouton « présent », pas de colonne `signature`.

@@ -14,6 +14,7 @@ _à compléter, par exemple :_
 ```
 server/
 ├── Dockerfile        construction du conteneur du back
+├── db/init.sql       création des tables PostgreSQL
 ├── src/routes/       définition des routes de l'API
 ├── src/controllers/  logique des requêtes
 ├── src/services/     logique métier (génération / lecture de QR code)
