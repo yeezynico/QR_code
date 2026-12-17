@@ -3,6 +3,7 @@ import { logger } from './middlewares/logger.js';
 import { errorHandler, notFound } from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
 import usersRoutes from './routes/users.routes.js';
+import classesRoutes from './routes/classes.routes.js';
 import sessionsRoutes from './routes/sessions.routes.js';
 import attendancesRoutes from './routes/attendances.routes.js';
 
@@ -21,6 +22,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
+app.use('/api/classes', classesRoutes);
 app.use('/api/sessions', sessionsRoutes);
 app.use('/api/attendances', attendancesRoutes);
 

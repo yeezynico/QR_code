@@ -38,6 +38,13 @@ ne pas implémenter.
 | POST | `/api/auth/forgot-password` | Demander un email pour réinitialiser son mot de passe ([emails.md](emails.md)) | tous (non connecté) |
 | POST | `/api/auth/reset-password` | Choisir un nouveau mot de passe avec le jeton reçu par email | tous (non connecté) |
 
+> **Statut : codé** pour `login`, `logout` et `me`. `forgot-password` et `reset-password` ne sont **pas encore codées** :
+> il manque la table des jetons de réinitialisation et l'envoi d'emails ([emails.md](emails.md)).
+
+- `POST /api/auth/logout` → 204. Avec un token JWT, le serveur ne garde rien : se déconnecter, c'est
+  **supprimer le token côté front**. La route confirme la déconnexion et la logue. 401 sans token.
+- `GET /api/auth/me` → 200 avec l'utilisateur connecté (sans `password_hash`). 401 sans token.
+
 Méthode d'authentification : **token JWT** (décidé le 2026-12-17).
 
 - Le front envoie le token dans l'en-tête `Authorization: Bearer <token>` à chaque appel.
@@ -112,6 +119,8 @@ Codes de réponse :
 
 ## Classes (`classes`)
 
+> **Statut : codé** (`server/src/routes/classes.routes.ts`).
+
 | Méthode | Route | À quoi elle sert | Rôles |
 |---------|-------|------------------|-------|
 | GET | `/api/classes` | Lister les classes | `admin` |
@@ -119,6 +128,19 @@ Codes de réponse :
 | POST | `/api/classes` | Créer une classe | `admin` |
 | PATCH | `/api/classes/:id` | Modifier une classe | `admin` |
 | DELETE | `/api/classes/:id` | Supprimer une classe | `admin` |
+
+Corps de POST et PATCH : `{ "name": "B3 Dev" }`.
+
+| Route | Succès | Erreurs possibles |
+|-------|--------|-------------------|
+| `GET /api/classes` | 200 | 401, 403 |
+| `GET /api/classes/:id` | 200 | 400, 401, 403 (pas sa classe), 404 |
+| `POST /api/classes` | 201 | 400 (nom vide, champ inconnu), 401, 403, 409 (nom déjà pris) |
+| `PATCH /api/classes/:id` | 200 | 400, 401, 403, 404, 409 (nom déjà pris) |
+| `DELETE /api/classes/:id` | 204 | 400, 401, 403, 404, 409 (la classe contient encore des utilisateurs ou des sessions) |
+
+Une classe qui contient encore des utilisateurs ou des sessions n'est **pas** supprimée (409) :
+il faut d'abord les déplacer ou les supprimer. Rien n'est supprimé en cascade.
 
 ## Sessions (`sessions`)
 

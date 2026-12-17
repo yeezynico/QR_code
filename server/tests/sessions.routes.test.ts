@@ -144,6 +144,13 @@ describe('GET /api/sessions/:id', () => {
 
     expect(res.status).toBe(400);
   });
+
+  it("doit renvoyer 400 (et pas 500) si l'id dépasse ce que la base accepte", async () => {
+    const res = await request(app).get('/api/sessions/99999999999').set('Authorization', bearer(ADMIN));
+
+    expect(res.status).toBe(400);
+    expect(model.findById).not.toHaveBeenCalled();
+  });
 });
 
 describe('POST /api/sessions', () => {

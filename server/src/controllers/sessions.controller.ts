@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import * as sessionsModel from '../models/sessions.model.js';
 import type { Session } from '../models/sessions.model.js';
-import { HttpError } from '../middlewares/errorHandler.js';
+import { HttpError, getBody, getId } from '../middlewares/errorHandler.js';
 
 // Routes /api/sessions : vérifie les données, appelle le model, renvoie la réponse.
 // Droits : IA/back/droits-par-role.md
@@ -28,7 +28,7 @@ export async function getOne(req: Request, res: Response) {
 // POST /api/sessions → teacher, pour sa classe
 export async function create(req: Request, res: Response) {
   const me = res.locals.user;
-  const body = getBody(req);
+  const body = getBody(req, FIELDS);
   const data = checkSession(body);
 
   const created = await sessionsModel.create({ ...data, teacher_id: me.id, class_id: me.class_id });
@@ -37,7 +37,7 @@ export async function create(req: Request, res: Response) {
 
 // PATCH /api/sessions/:id → teacher (les siennes) : seuls les champs envoyés changent
 export async function update(req: Request, res: Response) {
-  const body = getBody(req);
+  const body = getBody(req, FIELDS);
   if (Object.keys(body).length === 0) throw new HttpError(400, 'Aucun champ à modifier');
 
   const existing = await getSessionFor(req, res);
@@ -63,10 +63,7 @@ export async function remove(req: Request, res: Response) {
 // Lit la session de l'URL (/:id) : 400 si id invalide, 404 si elle n'existe pas,
 // 403 si l'utilisateur est un teacher et que ce n'est pas sa session.
 export async function getSessionFor(req: Request, res: Response): Promise<Session> {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) throw new HttpError(400, "L'id doit être un entier positif");
-
-  const session = await sessionsModel.findById(id);
+  const session = await sessionsModel.findById(getId(req));
   if (!session) throw new HttpError(404, 'Session introuvable');
 
   const me = res.locals.user;
@@ -78,14 +75,6 @@ export async function getSessionFor(req: Request, res: Response): Promise<Sessio
 
 // teacher_id et class_id ne sont jamais envoyés : ils viennent de l'intervenant connecté
 const FIELDS = ['subject', 'start_at', 'end_at'];
-
-function getBody(req: Request) {
-  const body = req.body ?? {};
-  for (const key of Object.keys(body)) {
-    if (!FIELDS.includes(key)) throw new HttpError(400, `Champ non autorisé : ${key}`);
-  }
-  return body;
-}
 
 // Vérifie chaque champ et renvoie la session nettoyée
 function checkSession(data: any) {
