@@ -56,6 +56,7 @@ On développe **en local avec Docker** ; la mise en ligne est un bonus ([heberge
 | Une procédure réutilisable (skill)            | [skills/](skills/)                               |
 | Un agent spécialisé (relecteur, testeur…)     | [agents/](agents/)                               |
 | Le résumé des demandes de chaque commit (règle 6) | [résuméPromp/](résuméPromp/)                 |
+| Les réflexions de l'équipe sur le projet      | [réflexion/](réflexion/) : [reflexion-generale.md](réflexion/reflexion-generale.md), [structure.md](réflexion/structure.md) (copie de `front/structure.md`) |
 
 **Exemple :** pour « fais un test unitaire du service de génération de QR code », lire
 `test/tests-unitaires.md` puis `back/conventions.md` (pour savoir où se trouve le code testé).
@@ -75,6 +76,7 @@ IA/
 ├── rules/          règles obligatoires (générales, back, tests)
 ├── skills/         procédures réutilisables
 ├── agents/         agents spécialisés
+├── réflexion/      réflexions de l'équipe (réflexion générale, structure)
 └── résuméPromp/    résumé de la demande de chaque commit
 ```
 
